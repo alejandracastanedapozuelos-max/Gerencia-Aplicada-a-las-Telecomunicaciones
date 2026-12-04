@@ -3,20 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Telecomunicaciones Transparentes de Guatemala (TTG) — Conectividad clara para todos</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Telecomunicaciones Transparentes de Guatemala (TTG) | Conectividad clara para todos</title>
+  <link rel="icon" type="image/png" href="./assets/favicon-ttg.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ttg-navy: #0B2545;
-      --ttg-navy-dark: #071930;
-      --ttg-blue: #0077C8;
-      --ttg-emerald: #1B998B;
-      --ttg-green: #2E7D32;
-      --ttg-white: #FFFFFF;
-      --ttg-bg: #F4F7FA;
+      --navy: #0B2545;
+      --navy-dark: #071930;
+      --blue-tech: #0077C8;
+      --blue-soft: #E8F3FC;
+      --green: #1B998B;
+      --green-dark: #137368;
+      --green-soft: #E6F6F4;
+      --white: #FFFFFF;
+      --gray-50: #F8FAFC;
+      --gray-100: #F1F5F9;
+      --gray-200: #E2E8F0;
+      --gray-600: #475569;
+      --gray-800: #1E293B;
+      --shadow-sm: 0 2px 8px rgba(11, 37, 69, 0.06);
+      --shadow-md: 0 8px 24px rgba(11, 37, 69, 0.10);
+      --radius: 12px;
+      --max-w: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
     html {
@@ -24,1949 +38,309 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--ttg-bg);
-      color: #0F172A;
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--gray-50);
+      color: var(--gray-800);
+      line-height: 1.65;
       overflow-x: hidden;
     }
 
-    .ttg-hero {
-      background: linear-gradient(135deg, #071930 0%, #0B2545 55%, #0F4C5C 100%);
+    img, svg {
+      max-width: 100%;
+      display: block;
     }
 
-    .ttg-card {
-      background-color: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 1rem;
-      box-shadow: 0 8px 24px -8px rgba(11, 37, 69, 0.08);
+    a {
+      color: var(--blue-tech);
+      text-decoration: none;
     }
 
-    .badge-navy {
-      background-color: rgba(11, 37, 69, 0.08);
-      color: #0B2545;
-      border: 1px solid rgba(11, 37, 69, 0.2);
+    a:hover {
+      text-decoration: underline;
     }
 
-    .badge-green {
-      background-color: rgba(27, 153, 139, 0.12);
-      color: #0F766E;
-      border: 1px solid rgba(27, 153, 139, 0.3);
+    /* Navegación superior */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.2;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-link:hover {
+      text-decoration: none;
+      color: var(--blue-tech);
+    }
+
+    .brand-logo {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--green-dark);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--gray-800);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background: var(--blue-soft);
+      color: var(--navy);
     }
 
     .nav-btn.active {
-      background-color: #0B2545;
-      color: #FFFFFF;
-      box-shadow: 0 6px 16px -4px rgba(11, 37, 69, 0.35);
+      background: var(--navy);
+      color: var(--white);
     }
 
-    .diagram-frame {
-      background-color: #FFFFFF;
-      border: 1px solid #CBD5E1;
-      border-radius: 0.9rem;
-      padding: 0.75rem;
-      overflow-x: auto;
+    .menu-toggle {
+      display: none;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 0.8rem;
+      font-size: 1.1rem;
+      cursor: pointer;
     }
 
-    @media print {
-      .no-print {
-        display: none !important;
-      }
-      body {
-        background: #FFFFFF !important;
-      }
-      .page-section {
-        display: block !important;
-        page-break-after: always;
-      }
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- Barra superior utilitaria -->
-  <div class="bg-[#071930] text-slate-200 text-xs py-2 px-4 no-print border-b border-slate-800">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#1B998B]"></span>
-        <span class="font-medium">Portafolio GitHub Pages • Telecomunicaciones Transparentes de Guatemala (TTG)</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="btn-copy-summary" type="button" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition cursor-pointer">
-          Copiar Resumen
-        </button>
-        <button id="btn-go-video" type="button" class="px-3 py-1 rounded-lg bg-[#2E7D32] hover:bg-[#256628] text-white font-semibold transition cursor-pointer">
-          Video Explicativo
-        </button>
-        <button id="btn-print" type="button" class="px-3 py-1 rounded-lg bg-[#1B998B] hover:bg-[#158074] text-white font-semibold transition cursor-pointer">
-          Imprimir / PDF
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Notificación flotante -->
-  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-[#0B2545] text-white px-4 py-3 rounded-xl shadow-2xl border border-[#1B998B]/60 text-sm flex items-center gap-3" role="status" aria-live="polite">
-    <span class="w-2.5 h-2.5 rounded-full bg-[#1B998B] shrink-0"></span>
-    <span id="toast-msg">Acción completada.</span>
-  </div>
-
-  <!-- Encabezado principal y navegación -->
-  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-16 h-12 sm:w-20 sm:h-14 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0 overflow-hidden">
-          <img
-            src="logo-ttg.png"
-            alt="Logo Telecomunicaciones Transparentes de Guatemala (TTG)"
-            class="max-h-full w-auto object-contain ttg-logo-img"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          />
-          <svg style="display:none" viewBox="0 0 360 220" class="w-full h-full ttg-logo-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo TTG">
-            <rect width="360" height="220" rx="16" fill="#FFFFFF" />
-            <path d="M58 34 A22 22 0 0 1 88 34" stroke="#0077C8" stroke-width="5" fill="none" stroke-linecap="round" />
-            <path d="M50 24 A34 34 0 0 1 96 24" stroke="#0077C8" stroke-width="5" fill="none" stroke-linecap="round" />
-            <path d="M42 14 A46 46 0 0 1 104 14" stroke="#0077C8" stroke-width="5" fill="none" stroke-linecap="round" />
-            <circle cx="73" cy="48" r="7" fill="#0B2545" />
-            <line x1="73" y1="55" x2="52" y2="142" stroke="#0B2545" stroke-width="6" stroke-linecap="round" />
-            <line x1="73" y1="55" x2="94" y2="142" stroke="#0B2545" stroke-width="6" stroke-linecap="round" />
-            <line x1="65" y1="84" x2="81" y2="84" stroke="#0B2545" stroke-width="4" />
-            <line x1="61" y1="108" x2="85" y2="108" stroke="#0B2545" stroke-width="4" />
-            <line x1="56" y1="130" x2="90" y2="130" stroke="#0B2545" stroke-width="4" />
-            <line x1="65" y1="84" x2="85" y2="108" stroke="#0B2545" stroke-width="3" />
-            <line x1="81" y1="84" x2="61" y2="108" stroke="#0B2545" stroke-width="3" />
-            <line x1="61" y1="108" x2="90" y2="130" stroke="#0B2545" stroke-width="3" />
-            <line x1="85" y1="108" x2="56" y2="130" stroke="#0B2545" stroke-width="3" />
-            <text x="100" y="132" fill="#0B2545" font-size="68" font-weight="900" font-style="italic" letter-spacing="-2">TTG</text>
-            <path d="M278 96 L292 95 L295 105 L304 109 L299 118 L291 120 L286 130 L275 132 L269 121 L272 107 Z" fill="#FFFFFF" />
-            <path d="M24 134 C12 162, 72 178, 175 162 C278 146, 342 110, 326 84 C318 72, 298 66, 276 64" stroke="#0077C8" stroke-width="6.5" fill="none" stroke-linecap="round" />
-            <text x="180" y="168" text-anchor="middle" fill="#0B2545" font-size="16" font-weight="800">Telecomunicaciones</text>
-            <text x="180" y="187" text-anchor="middle" fill="#0B2545" font-size="16" font-weight="800">Transparentes de Guatemala</text>
-            <path d="M36 202 L152 202 L160 191 L168 212 L177 186 L186 213 L194 196 L202 202 L324 202" stroke="#0077C8" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </div>
-
-        <div>
-          <p class="font-extrabold text-sm sm:text-base lg:text-lg text-[#0B2545] leading-tight">
-            Telecomunicaciones Transparentes de Guatemala (TTG)
-          </p>
-          <p class="text-xs sm:text-sm font-semibold text-[#1B998B]">
-            “Conectividad clara para todos”
-          </p>
-        </div>
-      </div>
-
-      <nav aria-label="Navegación principal" class="flex items-center gap-1.5 overflow-x-auto pb-1 xl:pb-0">
-        <button type="button" data-page="inicio" class="nav-btn active px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
-          Inicio
-        </button>
-        <button type="button" data-page="pagina-1" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition cursor-pointer">
-          Página 1: Parte Investigativa
-        </button>
-        <button type="button" data-page="pagina-2" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition cursor-pointer">
-          Página 2: Entregable Administrativo
-        </button>
-        <button type="button" data-page="pagina-3" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition cursor-pointer">
-          Página 3: Video Corporativo
-        </button>
-        <button type="button" data-page="pagina-4" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition cursor-pointer">
-          Página 4: Anexos
-        </button>
-        <button type="button" data-page="guia" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition cursor-pointer">
-          Guía Visual y Montaje
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Contenedor principal -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
-
-    <!-- ===================================================================== -->
-    <!-- INICIO                                                                -->
-    <!-- ===================================================================== -->
-    <section id="page-inicio" class="page-section space-y-8">
-      <!-- Portada Profesional y Banner Principal -->
-      <div class="ttg-hero text-white rounded-2xl p-6 sm:p-10 shadow-xl">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold">
-              <span class="w-2 h-2 rounded-full bg-[#1B998B]"></span>
-              PORTADA PROFESIONAL • BANNER PRINCIPAL TTG
-            </div>
-            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black leading-tight">
-              Telecomunicaciones Transparentes de Guatemala (TTG)
-            </h1>
-            <p class="text-lg sm:text-xl font-bold text-[#5EEAD4]">
-              “Conectividad clara para todos”
-            </p>
-            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-              <strong>Texto para banner:</strong> Conectamos a hogares, comercios, industrias e instituciones de Guatemala mediante fibra óptica FTTH, telefonía IP empresarial, enlaces dedicados, servicios cloud, centro de monitoreo NOC 24/7, ciberseguridad e infraestructura de redes con condiciones claras, métricas verificables y compromiso ambiental sostenible.
-            </p>
-            <div class="flex flex-wrap gap-2 text-xs font-semibold pt-1">
-              <span class="px-3 py-1 rounded-full bg-[#0B2545] border border-white/20">Azul Oscuro: Tecnología y Confianza</span>
-              <span class="px-3 py-1 rounded-full bg-[#1B998B]/30 border border-[#5EEAD4]/40 text-[#CCFBF1]">Verde: Innovación y Sostenibilidad</span>
-              <span class="px-3 py-1 rounded-full bg-white text-[#0B2545]">Blanco: Transparencia y Honestidad</span>
-            </div>
-            <div class="pt-2 flex flex-wrap gap-3 no-print">
-              <button type="button" onclick="navigateTo('pagina-1')" class="px-4 py-2.5 rounded-xl bg-[#1B998B] hover:bg-[#158074] text-white font-semibold text-sm transition cursor-pointer">
-                Explorar Parte Investigativa
-              </button>
-              <button type="button" onclick="navigateTo('pagina-2')" class="px-4 py-2.5 rounded-xl bg-white text-[#0B2545] hover:bg-slate-100 font-semibold text-sm transition cursor-pointer">
-                Explorar Entregable Administrativo
-              </button>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 space-y-4">
-            <!-- Ilustración de Portada Sugerida en SVG -->
-            <div class="bg-white rounded-2xl p-4 text-[#0B2545] shadow-lg space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-[#0077C8]">Imagen de Portada Sugerida y Logo TTG</span>
-                <label class="text-xs font-semibold text-[#1B998B] cursor-pointer underline no-print">
-                  Cargar logo-ttg.png
-                  <input id="input-logo-upload" type="file" accept="image/*" class="hidden" />
-                </label>
-              </div>
-              <div class="bg-white rounded-xl border border-slate-200 p-2 flex items-center justify-center min-h-[140px]">
-                <img
-                  src="logo-ttg.png"
-                  alt="Logo oficial de Telecomunicaciones Transparentes de Guatemala (TTG)"
-                  class="max-h-32 w-auto object-contain ttg-logo-img"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                />
-                <svg style="display:none" viewBox="0 0 360 220" class="w-full max-h-32 ttg-logo-svg" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="360" height="220" rx="16" fill="#FFFFFF" />
-                  <path d="M58 34 A22 22 0 0 1 88 34" stroke="#0077C8" stroke-width="5" fill="none" stroke-linecap="round" />
-                  <path d="M50 24 A34 34 0 0 1 96 24" stroke="#0077C8" stroke-width="5" fill="none" stroke-linecap="round" />
-                  <path d="M42 14 A46 46 0 0 1 104 14" stroke="#0077C8" stroke-width="5" fill="none" stroke-linecap="round" />
-                  <circle cx="73" cy="48" r="7" fill="#0B2545" />
-                  <line x1="73" y1="55" x2="52" y2="142" stroke="#0B2545" stroke-width="6" stroke-linecap="round" />
-                  <line x1="73" y1="55" x2="94" y2="142" stroke="#0B2545" stroke-width="6" stroke-linecap="round" />
-                  <line x1="65" y1="84" x2="81" y2="84" stroke="#0B2545" stroke-width="4" />
-                  <line x1="61" y1="108" x2="85" y2="108" stroke="#0B2545" stroke-width="4" />
-                  <line x1="56" y1="130" x2="90" y2="130" stroke="#0B2545" stroke-width="4" />
-                  <text x="100" y="132" fill="#0B2545" font-size="68" font-weight="900" font-style="italic" letter-spacing="-2">TTG</text>
-                  <path d="M24 134 C12 162, 72 178, 175 162 C278 146, 342 110, 326 84 C318 72, 298 66, 276 64" stroke="#0077C8" stroke-width="6.5" fill="none" stroke-linecap="round" />
-                  <text x="180" y="168" text-anchor="middle" fill="#0B2545" font-size="16" font-weight="800">Telecomunicaciones</text>
-                  <text x="180" y="187" text-anchor="middle" fill="#0B2545" font-size="16" font-weight="800">Transparentes de Guatemala</text>
-                  <path d="M36 202 L152 202 L160 191 L168 212 L177 186 L186 213 L194 196 L202 202 L324 202" stroke="#0077C8" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-              <p class="text-[11px] text-slate-600">
-                Guarda el archivo <code class="bg-slate-100 px-1 rounded">logo-ttg.png</code> en la raíz de tu repositorio GitHub. Si aún no lo subes, se muestra el vector equivalente automáticamente.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Texto de Bienvenida, Historia y Presentación Empresarial -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 ttg-card p-6 space-y-4">
-          <span class="badge-navy px-3 py-1 rounded-full text-xs font-semibold">Bienvenida y Presentación Empresarial</span>
-          <h2 class="text-xl sm:text-2xl font-bold text-[#0B2545]">Texto de Bienvenida</h2>
-          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-            Bienvenido al portafolio de <strong>Telecomunicaciones Transparentes de Guatemala (TTG)</strong>, una empresa ficticia diseñada con rigor académico y enfoque empresarial bajo el lema <strong>“Conectividad clara para todos”</strong>. Nuestra propuesta integra redes de fibra óptica FTTH, telefonía IP empresarial, enlaces dedicados, servicios cloud, centro de monitoreo NOC, seguridad informática y ciberseguridad e infraestructura de redes con transparencia operativa, solidez técnica y responsabilidad ambiental.
-          </p>
-          <h3 class="text-lg font-bold text-[#0B2545] pt-2">Presentación Empresarial</h3>
-          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-            TTG se concibe como un proveedor moderno de telecomunicaciones y tecnología en Guatemala orientado a brindar conectividad estable, escalable y medible tanto a clientes residenciales como a empresas, comercios, industrias y organizaciones. Centralizamos el diseño, despliegue, supervisión y soporte de redes bajo acuerdos claros, procesos ordenados y una cultura de servicio honesta y sostenible.
-          </p>
-        </div>
-
-        <div class="lg:col-span-5 ttg-card p-6 space-y-4">
-          <span class="badge-green px-3 py-1 rounded-full text-xs font-semibold">Historia de la Empresa</span>
-          <h2 class="text-xl font-bold text-[#0B2545]">Historia de TTG</h2>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            <strong>Telecomunicaciones Transparentes de Guatemala (TTG)</strong> surge como una iniciativa académica y empresarial enfocada en responder a la necesidad de contar con servicios de telecomunicaciones confiables, con información clara y sin ambigüedades técnicas ni comerciales en Guatemala.
-          </p>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            Desde su concepción, TTG estructuró un modelo que une ingeniería de planta externa e interna, virtualización y nube, monitoreo continuo desde el NOC y ciberseguridad, complementado con políticas de empresa verde, cumplimiento normativo y un clima organizacional positivo.
-          </p>
-        </div>
-      </div>
-
-      <!-- Misión y Visión -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="ttg-card p-6 border-t-4 border-t-[#0B2545] space-y-3">
-          <span class="badge-navy px-3 py-1 rounded-full text-xs font-semibold">Misión</span>
-          <h3 class="text-xl font-bold text-[#0B2545]">Misión Corporativa</h3>
-          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-            Proveer servicios de telecomunicaciones, fibra óptica FTTH, telefonía IP empresarial, enlaces dedicados, servicios cloud, centro de monitoreo NOC, ciberseguridad e infraestructura de red confiables, transparentes y sostenibles en Guatemala, respaldados por talento humano especializado y atención clara para impulsar el desarrollo digital y operativo de nuestros clientes.
-          </p>
-        </div>
-
-        <div class="ttg-card p-6 border-t-4 border-t-[#1B998B] space-y-3">
-          <span class="badge-green px-3 py-1 rounded-full text-xs font-semibold">Visión</span>
-          <h3 class="text-xl font-bold text-[#0B2545]">Visión Corporativa</h3>
-          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-            Ser reconocidos en Guatemala como la empresa referente en telecomunicaciones transparentes y sostenibles, distinguida por la calidad medible de nuestra red, la agilidad de nuestro soporte técnico, la honestidad en nuestras relaciones comerciales y nuestro aporte responsable a la innovación y al medio ambiente.
-          </p>
-        </div>
-      </div>
-
-      <!-- Valores Corporativos (Tabla) y Objetivos Corporativos -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 ttg-card p-6 space-y-4">
-          <h3 class="text-xl font-bold text-[#0B2545]">Valores Corporativos</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr class="bg-[#0B2545] text-white">
-                  <th class="p-3 rounded-tl-xl">Valor</th>
-                  <th class="p-3 rounded-tr-xl">Significado y Práctica en TTG</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200">
-                <tr class="bg-white">
-                  <td class="p-3 font-bold text-[#0B2545]">Transparencia</td>
-                  <td class="p-3 text-slate-700">Información clara, planes sin letras pequeñas, métricas reales de servicio y comunicación honesta en todo momento.</td>
-                </tr>
-                <tr class="bg-[#F4F7FA]">
-                  <td class="p-3 font-bold text-[#0B2545]">Excelencia Técnica</td>
-                  <td class="p-3 text-slate-700">Ingeniería de redes bajo estándares internacionales, pruebas documentadas y mantenimiento preventivo continuo.</td>
-                </tr>
-                <tr class="bg-white">
-                  <td class="p-3 font-bold text-[#2E7D32]">Sostenibilidad</td>
-                  <td class="p-3 text-slate-700">Eficiencia energética, optimización de rutas, digitalización y manejo responsable de residuos electrónicos.</td>
-                </tr>
-                <tr class="bg-[#F4F7FA]">
-                  <td class="p-3 font-bold text-[#0B2545]">Compromiso con el Cliente</td>
-                  <td class="p-3 text-slate-700">Acompañamiento técnico cercano, cumplimiento de SLA y resolución ágil de requerimientos e incidencias.</td>
-                </tr>
-                <tr class="bg-white">
-                  <td class="p-3 font-bold text-[#0B2545]">Ética e Integridad</td>
-                  <td class="p-3 text-slate-700">Cumplimiento estricto de la legislación guatemalteca, confidencialidad de datos y conducta profesional.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 ttg-card p-6 space-y-4">
-          <h3 class="text-xl font-bold text-[#0B2545]">Objetivos Corporativos</h3>
-          <ol class="space-y-2.5 text-sm text-slate-700 list-decimal pl-5">
-            <li>Mantener altos índices de disponibilidad y estabilidad en las redes FTTH y enlaces dedicados mediante redundancia y monitoreo 24/7.</li>
-            <li>Garantizar transparencia operativa ofreciendo reportes claros de rendimiento, latencia y tiempos de atención.</li>
-            <li>Ampliar la adopción de soluciones integrales de telefonía IP, cloud, ciberseguridad e infraestructura de red en el sector empresarial.</li>
-            <li>Consolidar un equipo humano capacitado, seguro y comprometido dentro de un clima organizacional positivo.</li>
-            <li>Reducir progresivamente el impacto ambiental de las operaciones mediante acciones de empresa verde.</li>
-          </ol>
-        </div>
-      </div>
-
-      <!-- Servicios Ofrecidos (Tabla de 7 Líneas) -->
-      <div class="ttg-card p-6 space-y-4">
-        <h3 class="text-xl font-bold text-[#0B2545]">Servicios Ofrecidos</h3>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="bg-[#0B2545] text-white">
-                <th class="p-3 rounded-tl-xl">Línea de Servicio</th>
-                <th class="p-3">Descripción Técnica</th>
-                <th class="p-3 rounded-tr-xl">Beneficio Principal</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200">
-              <tr class="bg-white">
-                <td class="p-3 font-bold text-[#0B2545]">Internet por Fibra Óptica FTTH</td>
-                <td class="p-3 text-slate-700">Conexión de fibra óptica hasta el hogar o sede con alta capacidad y baja latencia.</td>
-                <td class="p-3 text-slate-700">Mayor estabilidad y velocidad para teletrabajo, educación, comercio y entretenimiento.</td>
-              </tr>
-              <tr class="bg-[#F4F7FA]">
-                <td class="p-3 font-bold text-[#0B2545]">Telefonía IP Empresarial</td>
-                <td class="p-3 text-slate-700">Centrales telefónicas IP, troncales SIP, extensiones y movilidad corporativa.</td>
-                <td class="p-3 text-slate-700">Comunicación empresarial flexible, escalable y con gestión centralizada.</td>
-              </tr>
-              <tr class="bg-white">
-                <td class="p-3 font-bold text-[#0B2545]">Enlaces Dedicados</td>
-                <td class="p-3 text-slate-700">Conexiones simétricas punto a punto o corporativas de uso exclusivo con SLA.</td>
-                <td class="p-3 text-slate-700">Continuidad y simetría garantizada para operaciones críticas y sedes conectadas.</td>
-              </tr>
-              <tr class="bg-[#F4F7FA]">
-                <td class="p-3 font-bold text-[#0B2545]">Servicios Cloud</td>
-                <td class="p-3 text-slate-700">Servidores virtuales, respaldo automatizado, almacenamiento y continuidad en la nube.</td>
-                <td class="p-3 text-slate-700">Escalabilidad rápida y resguardo seguro de información empresarial.</td>
-              </tr>
-              <tr class="bg-white">
-                <td class="p-3 font-bold text-[#0B2545]">Centro de Monitoreo NOC</td>
-                <td class="p-3 text-slate-700">Supervisión continua 24/7 de enlaces, nodos, equipos y niveles de servicio.</td>
-                <td class="p-3 text-slate-700">Detección temprana de fallas, diagnóstico rápido y escalamiento ordenado.</td>
-              </tr>
-              <tr class="bg-[#F4F7FA]">
-                <td class="p-3 font-bold text-[#0B2545]">Seguridad Informática y Ciberseguridad</td>
-                <td class="p-3 text-slate-700">Firewalls, segmentación de red, detección y respuesta ante amenazas y control de accesos.</td>
-                <td class="p-3 text-slate-700">Protección integral de redes, datos y continuidad frente a riesgos digitales.</td>
-              </tr>
-              <tr class="bg-white">
-                <td class="p-3 font-bold text-[#0B2545] rounded-bl-xl">Servicios de Infraestructura de Redes</td>
-                <td class="p-3 text-slate-700">Cableado estructurado, switching, routing, VLANs, Wi-Fi empresarial y certificación.</td>
-                <td class="p-3 text-slate-700 rounded-br-xl">Redes internas ordenadas, seguras y preparadas para crecer.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Ventajas Competitivas + Infografía Visual de Presentación Empresarial SVG -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-5 ttg-card p-6 space-y-4">
-          <h3 class="text-xl font-bold text-[#0B2545]">Ventajas Competitivas</h3>
-          <ul class="space-y-2.5 text-sm text-slate-700 list-disc pl-5">
-            <li><strong>Transparencia real:</strong> Condiciones claras, métricas verificables y comunicación directa sin cargos ocultos.</li>
-            <li><strong>Solución integral:</strong> Conectividad óptica, voz IP, nube, NOC, ciberseguridad e infraestructura bajo un mismo proveedor.</li>
-            <li><strong>Monitoreo proactivo:</strong> Supervisión continua para anticipar incidentes y reducir tiempos de respuesta.</li>
-            <li><strong>Sostenibilidad y enfoque humano:</strong> Operaciones responsables con el entorno y atención técnica resolutiva.</li>
-          </ul>
-
-          <div class="p-3.5 rounded-xl bg-[#F4F7FA] border border-slate-200 text-xs text-slate-700 space-y-2">
-            <p class="font-bold text-[#0B2545]">Prompts para generar Logo, Banner e Infografía en IA / Canva:</p>
-            <p><strong>Logo IA:</strong> “Minimalist corporate vector logo for 'TTG' (Telecomunicaciones Transparentes de Guatemala) with tagline 'Conectividad clara para todos', telecommunications tower, signal waves, map of Guatemala inside G, deep navy blue #0B2545, signal blue #0077C8, emerald green #1B998B, clean white background.”</p>
-            <p><strong>Banner IA:</strong> “Wide corporate banner for a modern telecommunications company in Guatemala, glowing fiber optic and signal pathways in deep navy blue #0B2545 and emerald green #1B998B, clean space for typography, 16:9.”</p>
-            <p><strong>Infografía IA/Canva:</strong> “Clean Spanish corporate infographic titled 'Telecomunicaciones Transparentes de Guatemala (TTG) - Conectividad clara para todos', 7 services, navy blue #0B2545, green #1B998B, and white.”</p>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 ttg-card p-6 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="badge-green px-3 py-1 rounded-full text-xs font-semibold">Infografía Visual SVG</span>
-              <h3 class="text-xl font-bold text-[#0B2545] mt-1">Infografía de Presentación Empresarial</h3>
-            </div>
-            <button type="button" onclick="downloadSvg('infografia-presentacion-svg', 'ttg-infografia-presentacion.svg')" class="px-3 py-1.5 rounded-lg bg-[#0B2545] hover:bg-[#13315C] text-white text-xs font-semibold cursor-pointer no-print">
-              Descargar SVG
-            </button>
-          </div>
-          <p class="text-xs text-slate-600">
-            <strong>Ubicación sugerida:</strong> Sección principal de Inicio, junto a Ventajas Competitivas y debajo de los objetivos.
-          </p>
-
-          <div class="diagram-frame">
-            <svg id="infografia-presentacion-svg" viewBox="0 0 740 390" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Infografía de presentación empresarial TTG">
-              <rect width="740" height="390" rx="14" fill="#F8FAFC" />
-              <rect x="18" y="16" width="704" height="62" rx="12" fill="#0B2545" />
-              <text x="38" y="43" fill="#FFFFFF" font-size="18" font-weight="800">TELECOMUNICACIONES TRANSPARENTES DE GUATEMALA (TTG)</text>
-              <text x="38" y="64" fill="#5EEAD4" font-size="13" font-weight="600">“Conectividad clara para todos” • Portafolio Integral de Telecomunicaciones y TI</text>
-
-              <!-- Columna izquierda: Identidad -->
-              <rect x="18" y="94" width="220" height="278" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-              <rect x="18" y="94" width="220" height="34" rx="12" fill="#1B998B" />
-              <text x="128" y="116" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">IDENTIDAD Y VALORES</text>
-              <text x="32" y="150" fill="#0B2545" font-size="12" font-weight="700">• Transparencia Total</text>
-              <text x="42" y="167" fill="#475569" font-size="10.5">Métricas reales y sin letras pequeñas</text>
-              <text x="32" y="195" fill="#0B2545" font-size="12" font-weight="700">• Excelencia Técnica</text>
-              <text x="42" y="212" fill="#475569" font-size="10.5">Estándares y monitoreo continuo</text>
-              <text x="32" y="240" fill="#2E7D32" font-size="12" font-weight="700">• Empresa Verde</text>
-              <text x="42" y="257" fill="#475569" font-size="10.5">Eficiencia y gestión responsable</text>
-              <text x="32" y="285" fill="#0B2545" font-size="12" font-weight="700">• Clima Organizacional</text>
-              <text x="42" y="302" fill="#475569" font-size="10.5">Talento humano seguro y motivado</text>
-              <rect x="32" y="322" width="192" height="36" rx="8" fill="#0B2545" />
-              <text x="128" y="345" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Azul Oscuro • Verde • Blanco</text>
-
-              <!-- Columna derecha: 7 Servicios -->
-              <rect x="254" y="94" width="468" height="278" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-              <rect x="254" y="94" width="468" height="34" rx="12" fill="#0B2545" />
-              <text x="488" y="116" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">7 LÍNEAS DE SERVICIO ESTRATÉGICAS</text>
-
-              <rect x="272" y="142" width="210" height="44" rx="8" fill="#F0FDF4" stroke="#1B998B" />
-              <text x="284" y="161" fill="#0B2545" font-size="11.5" font-weight="700">1. Fibra Óptica FTTH</text>
-              <text x="284" y="177" fill="#475569" font-size="10">Alta velocidad y baja latencia</text>
-
-              <rect x="496" y="142" width="210" height="44" rx="8" fill="#F4F7FA" stroke="#0B2545" />
-              <text x="508" y="161" fill="#0B2545" font-size="11.5" font-weight="700">2. Telefonía IP Empresarial</text>
-              <text x="508" y="177" fill="#475569" font-size="10">Centrales IP, troncales y movilidad</text>
-
-              <rect x="272" y="196" width="210" height="44" rx="8" fill="#F4F7FA" stroke="#0B2545" />
-              <text x="284" y="215" fill="#0B2545" font-size="11.5" font-weight="700">3. Enlaces Dedicados</text>
-              <text x="284" y="231" fill="#475569" font-size="10">Simetría y disponibilidad con SLA</text>
-
-              <rect x="496" y="196" width="210" height="44" rx="8" fill="#F0FDF4" stroke="#1B998B" />
-              <text x="508" y="215" fill="#0B2545" font-size="11.5" font-weight="700">4. Servicios Cloud</text>
-              <text x="508" y="231" fill="#475569" font-size="10">Servidores, respaldo y nube</text>
-
-              <rect x="272" y="250" width="210" height="44" rx="8" fill="#F0FDF4" stroke="#1B998B" />
-              <text x="284" y="269" fill="#0B2545" font-size="11.5" font-weight="700">5. Centro de Monitoreo NOC</text>
-              <text x="284" y="285" fill="#475569" font-size="10">Supervisión continua 24/7</text>
-
-              <rect x="496" y="250" width="210" height="44" rx="8" fill="#F4F7FA" stroke="#0B2545" />
-              <text x="508" y="269" fill="#0B2545" font-size="11.5" font-weight="700">6. Seguridad y Ciberseguridad</text>
-              <text x="508" y="285" fill="#475569" font-size="10">Firewalls, segmentación y defensa</text>
-
-              <rect x="272" y="304" width="434" height="54" rx="8" fill="#0B2545" />
-              <text x="286" y="325" fill="#5EEAD4" font-size="11.5" font-weight="700">7. Servicios de Infraestructura de Redes</text>
-              <text x="286" y="344" fill="#FFFFFF" font-size="10">Cableado estructurado, switching, routing, VLANs, Wi-Fi empresarial y certificación</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- PÁGINA 1: PARTE INVESTIGATIVA                                        -->
-    <!-- ===================================================================== -->
-    <section id="page-pagina-1" class="page-section hidden space-y-8">
-      <div class="ttg-card p-6 sm:p-8 border-l-8 border-l-[#0B2545]">
-        <span class="badge-navy px-3 py-1 rounded-full text-xs font-semibold">Página 1 • Parte Investigativa</span>
-        <h1 class="text-2xl sm:text-3xl font-black text-[#0B2545] mt-2">
-          Marco Legal, Organismos Internacionales, SIT, Registro Empresarial, Empresa Verde y Clima Organizacional
-        </h1>
-      </div>
-
-      <!-- 1. Ley General de Telecomunicaciones de Guatemala -->
-      <div class="ttg-card p-6 space-y-4">
-        <h2 class="text-xl font-bold text-[#0B2545]">1. Ley General de Telecomunicaciones de Guatemala</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700">
-          <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200">
-            <h3 class="font-bold text-[#0B2545] mb-1">Concepto</h3>
-            <p class="leading-relaxed">Es la normativa marco en Guatemala que regula la administración y uso del espectro radioeléctrico, la instalación y operación de redes y servicios de telecomunicaciones, la interconexión entre redes y las funciones técnicas de la Superintendencia de Telecomunicaciones (SIT).</p>
-          </div>
-          <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200">
-            <h3 class="font-bold text-[#0B2545] mb-1">Objetivos</h3>
-            <p class="leading-relaxed">Fomentar la competencia, la eficiencia y el desarrollo ordenado del sector; fijar reglas claras para el acceso al espectro y recursos técnicos; garantizar la interconexión y delimitar la competencia del regulador.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200">
-            <h3 class="font-bold text-[#0B2545] mb-1">Importancia</h3>
-            <p class="leading-relaxed">Otorga certidumbre jurídica a la inversión en infraestructura, ordena el uso del espectro radioeléctrico y establece el marco institucional para los operadores y proveedores de servicios de telecomunicaciones.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200">
-            <h3 class="font-bold text-[#0B2545] mb-1">Aplicación en Empresas de Telecomunicaciones</h3>
-            <p class="leading-relaxed">En TTG orienta la estructura legal de prestación de servicios, el cumplimiento de registros y disposiciones de la SIT, el respeto a normas técnicas en enlaces que usen espectro o respaldo y la gestión de interconexión cuando corresponda.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2, 3 y 4 -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="ttg-card p-6 space-y-3">
-          <span class="badge-navy px-2.5 py-1 rounded-full text-xs font-semibold">Punto 2</span>
-          <h3 class="text-lg font-bold text-[#0B2545]">2. Ley Reguladora del Uso y Captación de Señales Vía Satélite y su Distribución por Cable</h3>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <strong>Explicación completa:</strong> Regula la captación o recepción de señales transmitidas vía satélite y su distribución a través de redes físicas de cable en Guatemala, estableciendo condiciones de registro, orden técnico y legalidad en la distribución.
-          </p>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <strong>Importancia y aplicación:</strong> Ordena la distribución cableada y previene usos no autorizados. Para TTG es relevante si incorpora servicios de señales o video sobre redes cableadas o soluciones convergentes, exigiendo respaldo legal y calidad técnica.
-          </p>
-        </div>
-
-        <div class="ttg-card p-6 space-y-3">
-          <span class="badge-navy px-2.5 py-1 rounded-full text-xs font-semibold">Punto 3</span>
-          <h3 class="text-lg font-bold text-[#0B2545]">3. Decreto 47-2002</h3>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <strong>Explicación:</strong> Norma de reforma vinculada al régimen legal de telecomunicaciones en Guatemala dirigida a fortalecer la supervisión, el control del espectro y los procedimientos legales y administrativos aplicables al sector.
-          </p>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <strong>Importancia y relación con telecomunicaciones:</strong> Refuerza la fiscalización, el orden en el uso de recursos y la seguridad jurídica, obligando a las empresas de telecomunicaciones a mantener cumplimiento normativo y trazabilidad documental.
-          </p>
-        </div>
-
-        <div class="ttg-card p-6 space-y-3">
-          <span class="badge-green px-2.5 py-1 rounded-full text-xs font-semibold">Punto 4</span>
-          <h3 class="text-lg font-bold text-[#0B2545]">4. Reglamento para la Explotación de Sistemas Satelitales</h3>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <strong>Objetivo:</strong> Definir las condiciones técnicas, operativas y administrativas para explotar y operar sistemas satelitales y estaciones terrenas en el país, evitando interferencias perjudiciales.
-          </p>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <strong>Aplicaciones y beneficios:</strong> Respaldo o contingencia de enlaces, conectividad en zonas remotas y continuidad operativa; brinda redundancia independiente de la fibra terrestre y marco regulatorio claro.
-          </p>
-        </div>
-      </div>
-
-      <!-- Infografía 1: Marco Legal (SVG) -->
-      <div class="ttg-card p-6 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="badge-navy px-3 py-1 rounded-full text-xs font-semibold">Infografía Visual SVG • 1 de 6</span>
-            <h3 class="text-lg font-bold text-[#0B2545] mt-1">Infografía de Marco Legal de Telecomunicaciones en Guatemala</h3>
-          </div>
-          <button type="button" onclick="downloadSvg('infografia-marco-legal-svg', 'ttg-infografia-marco-legal.svg')" class="px-3 py-1.5 rounded-lg bg-[#0B2545] text-white text-xs font-semibold cursor-pointer no-print">
-            Descargar SVG
-          </button>
-        </div>
-        <p class="text-xs text-slate-600">
-          <strong>Ubicación:</strong> Al cierre del bloque normativo (Leyes y Reglamento Satelital). • <strong>Prompt Canva/IA:</strong> “Clean Spanish legal infographic 'Marco Legal de Telecomunicaciones en Guatemala' covering Ley General de Telecomunicaciones, Ley de Señales Vía Satélite y Cable, Decreto 47-2002, and Reglamento Satelital in navy blue #0B2545, green #1B998B, and white.”
-        </p>
-        <div class="diagram-frame">
-          <svg id="infografia-marco-legal-svg" viewBox="0 0 760 175" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Infografía de marco legal">
-            <rect width="760" height="175" rx="12" fill="#F8FAFC" />
-            <rect x="16" y="16" width="172" height="143" rx="10" fill="#0B2545" />
-            <text x="102" y="42" text-anchor="middle" fill="#5EEAD4" font-size="11" font-weight="700">NORMA 1</text>
-            <text x="102" y="64" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">Ley General de</text>
-            <text x="102" y="80" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">Telecomunicaciones</text>
-            <text x="102" y="106" text-anchor="middle" fill="#E2E8F0" font-size="9.5">Espectro, redes,</text>
-            <text x="102" y="120" text-anchor="middle" fill="#E2E8F0" font-size="9.5">interconexión y SIT</text>
-
-            <rect x="202" y="16" width="172" height="143" rx="10" fill="#FFFFFF" stroke="#0B2545" stroke-width="1.8" />
-            <text x="288" y="42" text-anchor="middle" fill="#0077C8" font-size="11" font-weight="700">NORMA 2</text>
-            <text x="288" y="64" text-anchor="middle" fill="#0B2545" font-size="11.5" font-weight="800">Señales Satélite y</text>
-            <text x="288" y="80" text-anchor="middle" fill="#0B2545" font-size="11.5" font-weight="800">Distribución Cable</text>
-            <text x="288" y="106" text-anchor="middle" fill="#475569" font-size="9.5">Captación satelital y</text>
-            <text x="288" y="120" text-anchor="middle" fill="#475569" font-size="9.5">distribución por cable</text>
-
-            <rect x="388" y="16" width="172" height="143" rx="10" fill="#FFFFFF" stroke="#1B998B" stroke-width="1.8" />
-            <text x="474" y="42" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="700">NORMA 3</text>
-            <text x="474" y="64" text-anchor="middle" fill="#0B2545" font-size="12" font-weight="800">Decreto 47-2002</text>
-            <text x="474" y="106" text-anchor="middle" fill="#475569" font-size="9.5">Supervisión, control</text>
-            <text x="474" y="120" text-anchor="middle" fill="#475569" font-size="9.5">y seguridad jurídica</text>
-
-            <rect x="574" y="16" width="170" height="143" rx="10" fill="#1B998B" />
-            <text x="659" y="42" text-anchor="middle" fill="#ECFDF5" font-size="11" font-weight="700">NORMA 4</text>
-            <text x="659" y="64" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">Reglamento de</text>
-            <text x="659" y="80" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">Sistemas Satelitales</text>
-            <text x="659" y="106" text-anchor="middle" fill="#FFFFFF" font-size="9.5">Respaldo, zonas</text>
-            <text x="659" y="120" text-anchor="middle" fill="#FFFFFF" font-size="9.5">remotas y continuidad</text>
-          </svg>
-        </div>
-      </div>
-
-      <!-- 5. Organismos Internacionales + Infografía 2 -->
-      <div class="ttg-card p-6 space-y-4">
-        <h2 class="text-xl font-bold text-[#0B2545]">5. Organismos Internacionales Relacionados con Telecomunicaciones</h2>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="bg-[#0B2545] text-white">
-                <th class="p-3 rounded-tl-xl">Organismo</th>
-                <th class="p-3">Alcance</th>
-                <th class="p-3 rounded-tr-xl">Relación con las Telecomunicaciones</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200">
-              <tr class="bg-white">
-                <td class="p-3 font-bold text-[#0B2545]">UIT</td>
-                <td class="p-3 text-slate-700">Mundial (ONU)</td>
-                <td class="p-3 text-slate-700">Coordina el espectro radioeléctrico y las órbitas satelitales, emite estándares técnicos internacionales y promueve el acceso universal a las TIC.</td>
-              </tr>
-              <tr class="bg-[#F4F7FA]">
-                <td class="p-3 font-bold text-[#0B2545]">CITEL</td>
-                <td class="p-3 text-slate-700">Americano (OEA)</td>
-                <td class="p-3 text-slate-700">Promueve la armonización de políticas, estándares técnicos y gestión del espectro en América, además de la cooperación entre países miembros.</td>
-              </tr>
-              <tr class="bg-white">
-                <td class="p-3 font-bold text-[#0B2545]">COMTELCA</td>
-                <td class="p-3 text-slate-700">Centroamericano</td>
-                <td class="p-3 text-slate-700">Impulsa la integración de redes regionales, la interoperabilidad y la cooperación técnica entre entidades de telecomunicaciones de Centroamérica.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="pt-2 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="badge-green px-3 py-1 rounded-full text-xs font-semibold">Infografía Visual SVG • 2 de 6: Organismos Internacionales</span>
-            <button type="button" onclick="downloadSvg('infografia-organismos-svg', 'ttg-infografia-organismos.svg')" class="px-3 py-1 rounded-lg bg-[#0B2545] text-white text-xs font-semibold cursor-pointer no-print">
-              Descargar SVG
-            </button>
-          </div>
-          <p class="text-xs text-slate-600">
-            <strong>Ubicación:</strong> Debajo de la tabla de organismos internacionales. • <strong>Prompt Canva/IA:</strong> “Spanish infographic 'Organismos Internacionales: UIT, CITEL y COMTELCA', global standards, Americas policies, and Central American integration in navy blue #0B2545, green #1B998B, and white.”
-          </p>
-          <div class="diagram-frame">
-            <svg id="infografia-organismos-svg" viewBox="0 0 760 155" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Infografía de organismos internacionales">
-              <rect width="760" height="155" rx="12" fill="#F8FAFC" />
-              <rect x="20" y="18" width="226" height="118" rx="10" fill="#0B2545" />
-              <text x="133" y="46" text-anchor="middle" fill="#5EEAD4" font-size="14" font-weight="800">UIT</text>
-              <text x="133" y="67" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">Unión Internacional de Telecomunicaciones</text>
-              <text x="133" y="92" text-anchor="middle" fill="#E2E8F0" font-size="9.5">Espectro global, órbitas,</text>
-              <text x="133" y="107" text-anchor="middle" fill="#E2E8F0" font-size="9.5">estándares y desarrollo TIC</text>
-
-              <rect x="267" y="18" width="226" height="118" rx="10" fill="#FFFFFF" stroke="#0B2545" stroke-width="2" />
-              <text x="380" y="46" text-anchor="middle" fill="#0077C8" font-size="14" font-weight="800">CITEL</text>
-              <text x="380" y="67" text-anchor="middle" fill="#0B2545" font-size="10.5" font-weight="700">Comisión Interamericana (OEA)</text>
-              <text x="380" y="92" text-anchor="middle" fill="#475569" font-size="9.5">Armonización regional,</text>
-              <text x="380" y="107" text-anchor="middle" fill="#475569" font-size="9.5">políticas y cooperación en América</text>
-
-              <rect x="514" y="18" width="226" height="118" rx="10" fill="#1B998B" />
-              <text x="627" y="46" text-anchor="middle" fill="#ECFDF5" font-size="14" font-weight="800">COMTELCA</text>
-              <text x="627" y="67" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">Comisión Técnica Regional</text>
-              <text x="627" y="92" text-anchor="middle" fill="#FFFFFF" font-size="9.5">Integración de redes e</text>
-              <text x="627" y="107" text-anchor="middle" fill="#FFFFFF" font-size="9.5">interoperabilidad en Centroamérica</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- 6 y 7. Funciones de la UIT y Funciones de la SIT + Infografía 3 -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="ttg-card p-6 space-y-3">
-          <h2 class="text-xl font-bold text-[#0B2545]">6. Funciones de la UIT</h2>
-          <ul class="space-y-2.5 text-sm text-slate-700 list-disc pl-5">
-            <li><strong>Coordinación internacional del espectro y órbitas satelitales:</strong> Gestiona acuerdos y procedimientos globales para evitar interferencias perjudiciales entre países.</li>
-            <li><strong>Estandarización técnica mundial:</strong> Elabora recomendaciones técnicas que aseguran interoperabilidad, calidad y seguridad en redes y servicios de telecomunicaciones.</li>
-            <li><strong>Desarrollo y cooperación TIC:</strong> Fomenta el acceso equitativo a la conectividad, la capacitación técnica y el uso sostenible de las telecomunicaciones.</li>
-          </ul>
-        </div>
-
-        <div class="ttg-card p-6 space-y-3">
-          <h2 class="text-xl font-bold text-[#0B2545]">7. Funciones de la SIT</h2>
-          <ul class="space-y-2.5 text-sm text-slate-700 list-disc pl-5">
-            <li><strong>Administrar el espectro radioeléctrico:</strong> Gestionar el Plan Nacional de Atribución de Frecuencias, asignaciones/subastas conforme a ley y control del uso del espectro.</li>
-            <li><strong>Llevar registros y títulos habilitantes:</strong> Administrar los registros correspondientes de operadores, servicios y recursos de telecomunicaciones.</li>
-            <li><strong>Supervisar y fiscalizar:</strong> Vigilar el cumplimiento de la Ley General de Telecomunicaciones y sus reglamentos, controlar interferencias y aplicar medidas correctivas cuando proceda.</li>
-            <li><strong>Emitir dictámenes y asesoría técnica:</strong> Brindar soporte técnico al Ministerio de Comunicaciones, Infraestructura y Vivienda (CIV) en materia de telecomunicaciones.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Infografía 3: Función de la SIT (SVG) -->
-      <div class="ttg-card p-6 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="badge-navy px-3 py-1 rounded-full text-xs font-semibold">Infografía Visual SVG • 3 de 6</span>
-            <h3 class="text-lg font-bold text-[#0B2545] mt-1">Infografía sobre la Función de la SIT en Guatemala</h3>
-          </div>
-          <button type="button" onclick="downloadSvg('infografia-sit-svg', 'ttg-infografia-sit.svg')" class="px-3 py-1.5 rounded-lg bg-[#0B2545] text-white text-xs font-semibold cursor-pointer no-print">
-            Descargar SVG
-          </button>
-        </div>
-        <p class="text-xs text-slate-600">
-          <strong>Ubicación:</strong> Al finalizar Funciones de la SIT. • <strong>Prompt Canva/IA:</strong> “Clean Spanish infographic titled 'Funciones de la SIT en Guatemala' showing spectrum administration, registry and titles, regulatory supervision, and technical advisory in navy blue #0B2545, green #1B998B, and white.”
-        </p>
-        <div class="diagram-frame">
-          <svg id="infografia-sit-svg" viewBox="0 0 760 155" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Infografía de funciones de la SIT">
-            <rect width="760" height="155" rx="12" fill="#F8FAFC" />
-            <rect x="16" y="18" width="172" height="118" rx="10" fill="#0B2545" />
-            <text x="102" y="48" text-anchor="middle" fill="#5EEAD4" font-size="11" font-weight="800">1. ESPECTRO</text>
-            <text x="102" y="72" text-anchor="middle" fill="#FFFFFF" font-size="9.5">Plan de frecuencias,</text>
-            <text x="102" y="88" text-anchor="middle" fill="#FFFFFF" font-size="9.5">asignación y uso</text>
-
-            <rect x="202" y="18" width="172" height="118" rx="10" fill="#FFFFFF" stroke="#0B2545" stroke-width="1.8" />
-            <text x="288" y="48" text-anchor="middle" fill="#0B2545" font-size="11" font-weight="800">2. REGISTROS</text>
-            <text x="288" y="72" text-anchor="middle" fill="#475569" font-size="9.5">Inscripción de</text>
-            <text x="288" y="88" text-anchor="middle" fill="#475569" font-size="9.5">operadores y títulos</text>
-
-            <rect x="388" y="18" width="172" height="118" rx="10" fill="#FFFFFF" stroke="#1B998B" stroke-width="1.8" />
-            <text x="474" y="48" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="800">3. FISCALIZACIÓN</text>
-            <text x="474" y="72" text-anchor="middle" fill="#475569" font-size="9.5">Cumplimiento legal</text>
-            <text x="474" y="88" text-anchor="middle" fill="#475569" font-size="9.5">y control técnico</text>
-
-            <rect x="574" y="18" width="170" height="118" rx="10" fill="#1B998B" />
-            <text x="659" y="48" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">4. ASESORÍA</text>
-            <text x="659" y="72" text-anchor="middle" fill="#ECFDF5" font-size="9.5">Dictámenes y apoyo</text>
-            <text x="659" y="88" text-anchor="middle" fill="#ECFDF5" font-size="9.5">técnico al CIV</text>
-          </svg>
-        </div>
-      </div>
-
-      <!-- 8. Requisitos para registrar una empresa en Guatemala + Infografía 4 -->
-      <div class="ttg-card p-6 space-y-4">
-        <h2 class="text-xl font-bold text-[#0B2545]">8. Requisitos para Registrar una Empresa de Telecomunicaciones en Guatemala</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
-          <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200 space-y-2">
-            <h3 class="font-bold text-[#0B2545] text-base">SAT</h3>
-            <ul class="list-disc pl-5 text-slate-700 space-y-1.5 text-xs sm:text-sm">
-              <li>Inscripción en el Registro Tributario Unificado (RTU) de la sociedad.</li>
-              <li>Vinculación del representante legal y actualización de establecimiento y actividades económicas.</li>
-              <li>Habilitación de libros contables y autorización de documentos tributarios electrónicos (FEL).</li>
-              <li>Afiliación a regímenes tributarios y cumplimiento fiscal continuo.</li>
-            </ul>
-          </div>
-
-          <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200 space-y-2">
-            <h3 class="font-bold text-[#0B2545] text-base">Registro Mercantil</h3>
-            <ul class="list-disc pl-5 text-slate-700 space-y-1.5 text-xs sm:text-sm">
-              <li>Autorización de escritura pública de constitución de sociedad ante notario e inscripción definitiva.</li>
-              <li>Obtención de patentes de comercio de sociedad y de empresa.</li>
-              <li>Inscripción del representante legal y emisión de su nombramiento inscrito.</li>
-              <li>Registro de actos, modificaciones o avisos mercantiles correspondientes.</li>
-            </ul>
-          </div>
-
-          <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200 space-y-2">
-            <h3 class="font-bold text-[#2E7D32] text-base">MARN</h3>
-            <ul class="list-disc pl-5 text-slate-700 space-y-1.5 text-xs sm:text-sm">
-              <li>Presentación del Instrumento de Evaluación Ambiental según la clasificación y alcance de la actividad/infraestructura.</li>
-              <li>Implementación de medidas de mitigación ambiental, gestión de residuos y prevención de impactos en vía pública o áreas sensibles.</li>
-              <li>Obtención y vigencia de las resoluciones o licencias ambientales aplicables.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="pt-2 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="badge-green px-3 py-1 rounded-full text-xs font-semibold">Infografía Visual SVG • 4 de 6: Creación de Empresa</span>
-            <button type="button" onclick="downloadSvg('infografia-creacion-svg', 'ttg-infografia-creacion-empresa.svg')" class="px-3 py-1 rounded-lg bg-[#0B2545] text-white text-xs font-semibold cursor-pointer no-print">
-              Descargar SVG
-            </button>
-          </div>
-          <p class="text-xs text-slate-600">
-            <strong>Ubicación:</strong> Tras los requisitos de SAT, Registro Mercantil y MARN. • <strong>Prompt Canva/IA:</strong> “Spanish registration roadmap infographic for Guatemala: Registro Mercantil, SAT, and MARN with icons, navy blue #0B2545, green #1B998B, and white.”
-          </p>
-          <div class="diagram-frame">
-            <svg id="infografia-creacion-svg" viewBox="0 0 760 145" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Infografía sobre creación de empresa">
-              <rect width="760" height="145" rx="12" fill="#F8FAFC" />
-              <rect x="20" y="20" width="220" height="105" rx="10" fill="#0B2545" />
-              <text x="130" y="48" text-anchor="middle" fill="#5EEAD4" font-size="12" font-weight="800">REGISTRO MERCANTIL</text>
-              <text x="130" y="72" text-anchor="middle" fill="#FFFFFF" font-size="9.5">Escritura constitutiva,</text>
-              <text x="130" y="88" text-anchor="middle" fill="#FFFFFF" font-size="9.5">patentes y nombramiento</text>
-
-              <rect x="270" y="20" width="220" height="105" rx="10" fill="#FFFFFF" stroke="#0B2545" stroke-width="2" />
-              <text x="380" y="48" text-anchor="middle" fill="#0B2545" font-size="12" font-weight="800">SAT</text>
-              <text x="380" y="72" text-anchor="middle" fill="#475569" font-size="9.5">RTU, libros contables,</text>
-              <text x="380" y="88" text-anchor="middle" fill="#475569" font-size="9.5">FEL y obligaciones fiscales</text>
-
-              <rect x="520" y="20" width="220" height="105" rx="10" fill="#1B998B" />
-              <text x="630" y="48" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">MARN</text>
-              <text x="630" y="72" text-anchor="middle" fill="#ECFDF5" font-size="9.5">Evaluación ambiental,</text>
-              <text x="630" y="88" text-anchor="middle" fill="#ECFDF5" font-size="9.5">mitigación y licencias</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- 9. Cinco acciones Empresa Verde + Infografía 5 -->
-      <div class="ttg-card p-6 space-y-4">
-        <span class="badge-green px-3 py-1 rounded-full text-xs font-semibold">Punto 9 • Empresa Verde</span>
-        <h2 class="text-xl font-bold text-[#0B2545]">9. Cinco Acciones para Convertir TTG en una Empresa Verde</h2>
-        <ol class="space-y-2.5 text-sm text-slate-700 list-decimal pl-5">
-          <li><strong>Eficiencia energética en nodos y centros de cómputo:</strong> Equipos de bajo consumo, virtualización de servidores y climatización eficiente.</li>
-          <li><strong>Optimización de rutas de despliegue y transporte:</strong> Planificación inteligente de rutas de cuadrillas y tendidos para reducir kilómetros recorridos y emisiones.</li>
-          <li><strong>Gestión responsable de residuos electrónicos:</strong> Reutilización, reacondicionamiento o disposición final certificada de equipos, cables y baterías en desuso.</li>
-          <li><strong>Digitalización y reducción de papel:</strong> Contratos, órdenes de trabajo, reportes y facturación en formato digital.</li>
-          <li><strong>Energía limpia y materiales duraderos:</strong> Evaluación de energía solar en sitios seleccionados y materiales de planta externa de larga vida útil.</li>
-        </ol>
-
-        <div class="pt-2 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="badge-green px-3 py-1 rounded-full text-xs font-semibold">Infografía Visual SVG • 5 de 6: Empresa Verde</span>
-            <button type="button" onclick="downloadSvg('infografia-verde-svg', 'ttg-infografia-empresa-verde.svg')" class="px-3 py-1 rounded-lg bg-[#2E7D32] text-white text-xs font-semibold cursor-pointer no-print">
-              Descargar SVG
-            </button>
-          </div>
-          <p class="text-xs text-slate-600">
-            <strong>Ubicación:</strong> Al finalizar las 5 acciones para convertir TTG en una empresa verde. • <strong>Prompt Canva/IA:</strong> “Spanish sustainability infographic 'TTG Empresa Verde: 5 Acciones' covering energy efficiency, route optimization, e-waste management, paperless operations, and clean energy in green and navy blue.”
-          </p>
-          <div class="diagram-frame">
-            <svg id="infografia-verde-svg" viewBox="0 0 760 130" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Infografía empresa verde">
-              <rect width="760" height="130" rx="12" fill="#F0FDF4" />
-              <rect x="14" y="20" width="138" height="90" rx="9" fill="#0B2545" />
-              <text x="83" y="54" text-anchor="middle" fill="#5EEAD4" font-size="10" font-weight="800">1. ENERGÍA</text>
-              <text x="83" y="74" text-anchor="middle" fill="#FFFFFF" font-size="9">Eficiencia en nodos</text>
-
-              <rect x="162" y="20" width="138" height="90" rx="9" fill="#FFFFFF" stroke="#1B998B" stroke-width="1.8" />
-              <text x="231" y="54" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="800">2. RUTAS</text>
-              <text x="231" y="74" text-anchor="middle" fill="#334155" font-size="9">Menos traslados</text>
-
-              <rect x="310" y="20" width="140" height="90" rx="9" fill="#2E7D32" />
-              <text x="380" y="54" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">3. RAEE</text>
-              <text x="380" y="74" text-anchor="middle" fill="#ECFDF5" font-size="9">Residuos electrónicos</text>
-
-              <rect x="460" y="20" width="138" height="90" rx="9" fill="#FFFFFF" stroke="#1B998B" stroke-width="1.8" />
-              <text x="529" y="54" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="800">4. SIN PAPEL</text>
-              <text x="529" y="74" text-anchor="middle" fill="#334155" font-size="9">Gestión digital</text>
-
-              <rect x="608" y="20" width="138" height="90" rx="9" fill="#0B2545" />
-              <text x="677" y="54" text-anchor="middle" fill="#5EEAD4" font-size="10" font-weight="800">5. SOSTENIBLE</text>
-              <text x="677" y="74" text-anchor="middle" fill="#FFFFFF" font-size="9">Solar y larga vida</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- 10. Estrategias Clima Organizacional + Infografía 6 -->
-      <div class="ttg-card p-6 space-y-4">
-        <span class="badge-navy px-3 py-1 rounded-full text-xs font-semibold">Punto 10 • Clima Organizacional</span>
-        <h2 class="text-xl font-bold text-[#0B2545]">10. Estrategias para Desarrollar un Clima Organizacional Positivo</h2>
-        <ol class="space-y-2.5 text-sm text-slate-700 list-decimal pl-5">
-          <li><strong>Comunicación abierta y bidireccional:</strong> Reuniones de alineación, canales directos de retroalimentación y escucha activa.</li>
-          <li><strong>Capacitación continua y crecimiento profesional:</strong> Formación técnica constante y rutas claras de desarrollo.</li>
-          <li><strong>Equilibrio en turnos operativos (NOC y campo):</strong> Turnos rotativos justos, respaldos definidos y prevención de fatiga.</li>
-          <li><strong>Reconocimiento y transparencia interna:</strong> Valoración del buen desempeño y criterios claros de evaluación y comunicación.</li>
-          <li><strong>Seguridad industrial y bienestar integral:</strong> Protocolos estrictos de seguridad en campo y bienestar laboral.</li>
-        </ol>
-
-        <div class="pt-2 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="badge-navy px-3 py-1 rounded-full text-xs font-semibold">Infografía Visual SVG • 6 de 6: Clima Organizacional</span>
-            <button type="button" onclick="downloadSvg('infografia-clima-svg', 'ttg-infografia-clima-organizacional.svg')" class="px-3 py-1 rounded-lg bg-[#0B2545] text-white text-xs font-semibold cursor-pointer no-print">
-              Descargar SVG
-            </button>
-          </div>
-          <p class="text-xs text-slate-600">
-            <strong>Ubicación:</strong> Al finalizar las 5 estrategias de clima organizacional positivo. • <strong>Prompt Canva/IA:</strong> “Spanish workplace culture infographic 'Clima Organizacional Positivo en TTG' presenting open communication, continuous training, balanced NOC/field shifts, recognition, and occupational safety in navy blue, green, and white.”
-          </p>
-          <div class="diagram-frame">
-            <svg id="infografia-clima-svg" viewBox="0 0 760 130" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Infografía clima organizacional">
-              <rect width="760" height="130" rx="12" fill="#F8FAFC" />
-              <rect x="14" y="20" width="138" height="90" rx="9" fill="#0B2545" />
-              <text x="83" y="54" text-anchor="middle" fill="#5EEAD4" font-size="9.5" font-weight="800">1. COMUNICACIÓN</text>
-              <text x="83" y="74" text-anchor="middle" fill="#FFFFFF" font-size="9">Escucha abierta</text>
-
-              <rect x="162" y="20" width="138" height="90" rx="9" fill="#FFFFFF" stroke="#0B2545" stroke-width="1.8" />
-              <text x="231" y="54" text-anchor="middle" fill="#0B2545" font-size="9.5" font-weight="800">2. CAPACITACIÓN</text>
-              <text x="231" y="74" text-anchor="middle" fill="#334155" font-size="9">Crecimiento técnico</text>
-
-              <rect x="310" y="20" width="140" height="90" rx="9" fill="#1B998B" />
-              <text x="380" y="54" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">3. TURNOS NOC/CAMPO</text>
-              <text x="380" y="74" text-anchor="middle" fill="#ECFDF5" font-size="9">Rotación equilibrada</text>
-
-              <rect x="460" y="20" width="138" height="90" rx="9" fill="#FFFFFF" stroke="#0B2545" stroke-width="1.8" />
-              <text x="529" y="54" text-anchor="middle" fill="#0B2545" font-size="9.5" font-weight="800">4. RECONOCIMIENTO</text>
-              <text x="529" y="74" text-anchor="middle" fill="#334155" font-size="9">Transparencia interna</text>
-
-              <rect x="608" y="20" width="138" height="90" rx="9" fill="#0B2545" />
-              <text x="677" y="54" text-anchor="middle" fill="#5EEAD4" font-size="9.5" font-weight="800">5. SEGURIDAD</text>
-              <text x="677" y="74" text-anchor="middle" fill="#FFFFFF" font-size="9">EPP y bienestar</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- PÁGINA 2: ENTREGABLE ADMINISTRATIVO                                   -->
-    <!-- ===================================================================== -->
-    <section id="page-pagina-2" class="page-section hidden space-y-8">
-      <div class="ttg-card p-6 sm:p-8 border-l-8 border-l-[#1B998B]">
-        <span class="badge-green px-3 py-1 rounded-full text-xs font-semibold">Página 2 • Entregable Administrativo</span>
-        <h1 class="text-2xl sm:text-3xl font-black text-[#0B2545] mt-2">
-          Administración, Organigrama, Puestos, Contrato, Planeación, FODA, Flujo, Plan Técnico, Sistemas, BCG y Extras
-        </h1>
-      </div>
-
-      <!-- Presentación de la Empresa -->
-      <div class="ttg-card p-6 space-y-4">
-        <h2 class="text-xl font-bold text-[#0B2545]">Presentación de la Empresa</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700">
-          <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200 space-y-1.5">
-            <p><strong>Nombre:</strong> Telecomunicaciones Transparentes de Guatemala (TTG)</p>
-            <p><strong>Logo:</strong> Logotipo oficial de TTG con torre, ondas, siglas TTG y silueta de Guatemala.</p>
-            <p><strong>Misión:</strong> Proveer servicios de telecomunicaciones, fibra óptica FTTH, telefonía IP empresarial, enlaces dedicados, servicios cloud, monitoreo NOC, ciberseguridad e infraestructura de red confiables, transparentes y sostenibles en Guatemala.</p>
-            <p><strong>Visión:</strong> Ser referente en telecomunicaciones transparentes y sostenibles en Guatemala por calidad de red, soporte técnico ágil, ética y compromiso ambiental.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200 space-y-1.5">
-            <p><strong>Políticas:</strong> Calidad y cumplimiento de SLA, transparencia en planes y facturación, seguridad de la información y seguridad ocupacional/ambiental.</p>
-            <p><strong>Estrategias de mercado:</strong> Despliegue por núcleos de factibilidad, paquetes convergentes para empresas y pymes, y confianza mediante métricas claras y atención resolutiva.</p>
-            <p><strong>Filosofía empresarial:</strong> La transparencia, la excelencia técnica y el respeto al cliente y al medio ambiente guían la operación diaria de TTG.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Departamentalización y Organigrama Profesional SVG + SmartArt -->
-      <div class="ttg-card p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-xl font-bold text-[#0B2545]">Departamentalización y Organigrama Profesional</h2>
-          <button type="button" onclick="downloadSvg('organigrama-svg', 'ttg-organigrama.svg')" class="px-3 py-1.5 rounded-lg bg-[#0B2545] text-white text-xs font-semibold cursor-pointer no-print">
-            Descargar Organigrama SVG
-          </button>
-        </div>
-        <p class="text-sm text-slate-700 leading-relaxed">
-          La departamentalización de <strong>TTG</strong> se organiza bajo el <strong>Director General</strong> en siete áreas clave: <strong>Finanzas</strong>, <strong>Comercial</strong>, <strong>Operaciones</strong>, <strong>Tecnología</strong>, <strong>Recursos Humanos</strong>, <strong>Servicio al Cliente</strong> y <strong>Logística</strong>.
-        </p>
-
-        <div class="diagram-frame">
-          <svg id="organigrama-svg" viewBox="0 0 980 245" class="w-full min-w-[720px] h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Organigrama profesional TTG">
-            <rect width="980" height="245" rx="12" fill="#F8FAFC" />
-            <rect x="390" y="14" width="200" height="44" rx="10" fill="#0B2545" />
-            <text x="490" y="41" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Director General</text>
-
-            <line x1="490" y1="58" x2="490" y2="90" stroke="#0B2545" stroke-width="2" />
-            <line x1="70" y1="90" x2="910" y2="90" stroke="#0B2545" stroke-width="2" />
-
-            <line x1="70" y1="90" x2="70" y2="118" stroke="#1B998B" stroke-width="2" />
-            <rect x="10" y="118" width="120" height="46" rx="8" fill="#FFFFFF" stroke="#0B2545" stroke-width="2" />
-            <text x="70" y="146" text-anchor="middle" fill="#0B2545" font-size="12" font-weight="700">Finanzas</text>
-
-            <line x1="210" y1="90" x2="210" y2="118" stroke="#1B998B" stroke-width="2" />
-            <rect x="150" y="118" width="120" height="46" rx="8" fill="#FFFFFF" stroke="#0B2545" stroke-width="2" />
-            <text x="210" y="146" text-anchor="middle" fill="#0B2545" font-size="12" font-weight="700">Comercial</text>
-
-            <line x1="350" y1="90" x2="350" y2="118" stroke="#1B998B" stroke-width="2" />
-            <rect x="290" y="118" width="120" height="46" rx="8" fill="#ECFDF5" stroke="#1B998B" stroke-width="2" />
-            <text x="350" y="146" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="700">Operaciones</text>
-
-            <line x1="490" y1="90" x2="490" y2="118" stroke="#1B998B" stroke-width="2" />
-            <rect x="430" y="118" width="120" height="46" rx="8" fill="#ECFDF5" stroke="#1B998B" stroke-width="2" />
-            <text x="490" y="146" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="700">Tecnología</text>
-
-            <line x1="630" y1="90" x2="630" y2="118" stroke="#1B998B" stroke-width="2" />
-            <rect x="565" y="118" width="130" height="46" rx="8" fill="#FFFFFF" stroke="#0B2545" stroke-width="2" />
-            <text x="630" y="138" text-anchor="middle" fill="#0B2545" font-size="11.5" font-weight="700">Recursos</text>
-            <text x="630" y="153" text-anchor="middle" fill="#0B2545" font-size="11.5" font-weight="700">Humanos</text>
-
-            <line x1="770" y1="90" x2="770" y2="118" stroke="#1B998B" stroke-width="2" />
-            <rect x="705" y="118" width="130" height="46" rx="8" fill="#FFFFFF" stroke="#0B2545" stroke-width="2" />
-            <text x="770" y="138" text-anchor="middle" fill="#0B2545" font-size="11.5" font-weight="700">Servicio al</text>
-            <text x="770" y="153" text-anchor="middle" fill="#0B2545" font-size="11.5" font-weight="700">Cliente</text>
-
-            <line x1="910" y1="90" x2="910" y2="118" stroke="#1B998B" stroke-width="2" />
-            <rect x="850" y="118" width="120" height="46" rx="8" fill="#FFFFFF" stroke="#0B2545" stroke-width="2" />
-            <text x="910" y="146" text-anchor="middle" fill="#0B2545" font-size="12" font-weight="700">Logística</text>
-
-            <rect x="290" y="182" width="120" height="48" rx="8" fill="#0B2545" />
-            <text x="350" y="202" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="600">Supervisor Técnico</text>
-            <text x="350" y="217" text-anchor="middle" fill="#5EEAD4" font-size="9">Instaladores • NOC</text>
-
-            <rect x="430" y="182" width="120" height="48" rx="8" fill="#0B2545" />
-            <text x="490" y="202" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="600">Ing. de Redes</text>
-            <text x="490" y="217" text-anchor="middle" fill="#5EEAD4" font-size="9">Ciberseguridad</text>
-
-            <rect x="705" y="182" width="130" height="48" rx="8" fill="#0B2545" />
-            <text x="770" y="202" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="600">Ejecutivos de</text>
-            <text x="770" y="217" text-anchor="middle" fill="#5EEAD4" font-size="9">Servicio al Cliente</text>
-
-            <rect x="850" y="182" width="120" height="48" rx="8" fill="#0B2545" />
-            <text x="910" y="202" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="600">Encargado de</text>
-            <text x="910" y="217" text-anchor="middle" fill="#5EEAD4" font-size="9">Logística</text>
-          </svg>
-        </div>
-
-        <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200 text-xs sm:text-sm text-slate-700">
-          <p class="font-bold text-[#0B2545] mb-1">Formato SmartArt:</p>
-          <p>Nivel 1: <strong>Director General</strong> → Nivel 2: <strong>Finanzas</strong>, <strong>Comercial</strong>, <strong>Operaciones</strong>, <strong>Tecnología</strong>, <strong>Recursos Humanos</strong>, <strong>Servicio al Cliente</strong>, <strong>Logística</strong> → Nivel 3: <strong>Supervisor Técnico</strong>, <strong>Técnicos Instaladores</strong>, <strong>Operadores NOC</strong>, <strong>Ingeniero de Redes</strong>, <strong>Especialista en Ciberseguridad</strong>, <strong>Ejecutivos de Servicio al Cliente</strong> y <strong>Encargado de Logística</strong>.</p>
-        </div>
-      </div>
-
-      <!-- 8 Puestos Elementales -->
-      <div class="ttg-card p-6 space-y-4">
-        <h2 class="text-xl font-bold text-[#0B2545]">Puestos Elementales (8 Perfiles Detallados)</h2>
-        <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-
-      <!-- Modelo de Contrato Laboral Completo -->
-      <div class="ttg-card p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-xl font-bold text-[#0B2545]">Modelo de Contrato Laboral — Técnico Instalador</h2>
-          <button id="btn-copy-contract" type="button" class="px-3 py-1.5 rounded-lg bg-[#0B2545] hover:bg-[#13315C] text-white text-xs font-semibold cursor-pointer no-print">
-            Copiar Contrato
-          </button>
-        </div>
-        <div id="contract-text-box" class="p-5 rounded-xl bg-[#F4F7FA] border border-slate-300 text-xs sm:text-sm text-slate-800 space-y-3 leading-relaxed">
-          <p class="font-bold text-center text-[#0B2545]">CONTRATO INDIVIDUAL DE TRABAJO — PUESTO: TÉCNICO INSTALADOR</p>
-          <p>En la ciudad de Guatemala, celebran el presente Contrato Individual de Trabajo por una parte <strong>Telecomunicaciones Transparentes de Guatemala, S.A. (TTG)</strong>, representada legalmente por su Gerente General / Representante Legal (en adelante <strong>“EL EMPLEADOR”</strong>); y por la otra parte <strong>[Nombre Completo del Trabajador]</strong>, mayor de edad, guatemalteco/a, identificado/a con DPI número <strong>[Número de DPI]</strong> (en adelante <strong>“EL TRABAJADOR”</strong>), de conformidad con el Código de Trabajo de Guatemala y las cláusulas siguientes:</p>
-          <p><strong>CLÁUSULA PRIMERA (Puesto y funciones):</strong> EL TRABAJADOR desempeñará el cargo de <strong>Técnico Instalador</strong>, encargándose de la instalación de acometidas de fibra óptica FTTH y cableado, colocación de cajas/rosetas y equipos terminales (ONT/router), medición de potencia óptica, pruebas básicas de enlace y elaboración de reportes técnicos de campo.</p>
-          <p><strong>CLÁUSULA SEGUNDA (Jornada y lugar de trabajo):</strong> La jornada ordinaria se regirá por la legislación laboral aplicable y los horarios operativos establecidos por EL EMPLEADOR, ejecutándose en las sedes, rutas y puntos de instalación asignados en Guatemala.</p>
-          <p><strong>CLÁUSULA TERCERA (Salario y pago):</strong> EL TRABAJADOR percibirá un salario mensual ordinario de <strong>Q[Monto en Quetzales, ej. 4,500.00]</strong> más bonificación incentivo de ley, pagadero en la forma y fechas pactadas, con las deducciones y aportes legales correspondientes.</p>
-          <p><strong>CLÁUSULA CUARTA (Obligaciones, seguridad y confidencialidad):</strong> EL TRABAJADOR se obliga a cumplir sus funciones con diligencia, usar obligatoriamente el equipo de protección personal (EPP), acatar normas de seguridad en alturas, vía pública y electricidad, cuidar herramientas, vehículos y equipos asignados, brindar trato cordial y guardar confidencialidad sobre información técnica, redes y clientes.</p>
-          <p><strong>CLÁUSULA QUINTA (Prestaciones y terminación):</strong> EL TRABAJADOR gozará de las prestaciones laborales de ley. La terminación o suspensión de este contrato se sujetará al Código de Trabajo de Guatemala. Firmado en conformidad en la ciudad de Guatemala.</p>
-          <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-6 text-center text-xs font-semibold text-[#0B2545]">
-            <div class="border-t border-slate-500 pt-2">Representante Legal — TTG</div>
-            <div class="border-t border-slate-500 pt-2">Técnico Instalador — Trabajador</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Planeación Estratégica y Análisis FODA -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 ttg-card p-6 space-y-3 text-sm text-slate-700">
-          <h2 class="text-xl font-bold text-[#0B2545]">Planeación Estratégica</h2>
-          <p><strong>Objetivo general:</strong> Posicionar a TTG como proveedor confiable, transparente y sostenible de conectividad óptica, voz IP, enlaces dedicados, servicios cloud, monitoreo NOC, ciberseguridad e infraestructura de redes en Guatemala.</p>
-          <p><strong>Objetivos específicos:</strong></p>
-          <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
-            <li>Garantizar disponibilidad y estabilidad de red con monitoreo 24/7.</li>
-            <li>Estandarizar instalaciones, pruebas y tiempos de respuesta.</li>
-            <li>Impulsar servicios integrales para clientes empresariales y pymes.</li>
-            <li>Cumplir la normativa y reducir el impacto ambiental operativo.</li>
-          </ul>
-          <p><strong>Metas:</strong> Cumplir altos niveles de SLA, reducir tiempos de diagnóstico inicial en el NOC, elevar la retención de clientes y operar procesos clave de forma digital.</p>
-          <p><strong>Estrategias:</strong> Transparencia en planes y reportes, paquetes convergentes, capacitación continua del equipo y eficiencia energética/logística.</p>
-        </div>
-
-        <div class="lg:col-span-7 ttg-card p-6 space-y-3">
-          <h2 class="text-xl font-bold text-[#0B2545]">Análisis FODA Completo</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-            <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
-              <p class="font-bold text-[#0B2545] mb-1.5">Fortalezas</p>
-              <ul class="list-disc pl-4 space-y-1 text-slate-700">
-                <li>Enfoque en transparencia y claridad técnica/comercial.</li>
-                <li>Portafolio completo de 7 líneas de telecomunicaciones y TI.</li>
-                <li>Visión de monitoreo continuo y sostenibilidad.</li>
-              </ul>
-            </div>
-            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
-              <p class="font-bold text-[#14532D] mb-1.5">Oportunidades</p>
-              <ul class="list-disc pl-4 space-y-1 text-slate-700">
-                <li>Creciente demanda de fibra óptica, nube y ciberseguridad.</li>
-                <li>Empresas interesadas en consolidar proveedores y obtener claridad.</li>
-                <li>Expansión urbana y comercial en Guatemala.</li>
-              </ul>
-            </div>
-            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
-              <p class="font-bold text-amber-900 mb-1.5">Debilidades</p>
-              <ul class="list-disc pl-4 space-y-1 text-slate-700">
-                <li>Posicionamiento de marca en desarrollo frente a grandes operadores.</li>
-                <li>Recursos financieros e inventario inicial acotados.</li>
-                <li>Tiempos de entrega de proveedores externos.</li>
-              </ul>
-            </div>
-            <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200">
-              <p class="font-bold text-rose-900 mb-1.5">Amenazas</p>
-              <ul class="list-disc pl-4 space-y-1 text-slate-700">
-                <li>Competencia agresiva de precios en el mercado.</li>
-                <li>Daños accidentales a fibra en vía pública o eventos climáticos.</li>
-                <li>Variaciones cambiarias y trámites/permisos.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Flujo de Procesos Operativo (SVG + Etapas) -->
-      <div class="ttg-card p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-xl font-bold text-[#0B2545]">Flujo de Procesos Operativo</h2>
-          <button type="button" onclick="downloadSvg('flujo-operativo-svg', 'ttg-flujo-operativo.svg')" class="px-3 py-1.5 rounded-lg bg-[#0B2545] text-white text-xs font-semibold cursor-pointer no-print">
-            Descargar Flujo SVG
-          </button>
-        </div>
-        <div class="diagram-frame">
-          <svg id="flujo-operativo-svg" viewBox="0 0 980 120" class="w-full min-w-[760px] h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flujo de procesos operativo TTG">
-            <rect width="980" height="120" rx="12" fill="#F8FAFC" />
-            <rect x="12" y="34" width="106" height="52" rx="9" fill="#0B2545" />
-            <text x="65" y="64" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">1. Cliente</text>
-            <line x1="118" y1="60" x2="134" y2="60" stroke="#1B998B" stroke-width="2.5" />
-
-            <rect x="134" y="34" width="106" height="52" rx="9" fill="#FFFFFF" stroke="#0B2545" stroke-width="1.8" />
-            <text x="187" y="64" text-anchor="middle" fill="#0B2545" font-size="11" font-weight="700">2. Solicitud</text>
-            <line x1="240" y1="60" x2="256" y2="60" stroke="#1B998B" stroke-width="2.5" />
-
-            <rect x="256" y="34" width="106" height="52" rx="9" fill="#FFFFFF" stroke="#0B2545" stroke-width="1.8" />
-            <text x="309" y="64" text-anchor="middle" fill="#0B2545" font-size="11" font-weight="700">3. Validación</text>
-            <line x1="362" y1="60" x2="378" y2="60" stroke="#1B998B" stroke-width="2.5" />
-
-            <rect x="378" y="34" width="106" height="52" rx="9" fill="#FFFFFF" stroke="#0B2545" stroke-width="1.8" />
-            <text x="431" y="64" text-anchor="middle" fill="#0B2545" font-size="11" font-weight="700">4. Cotización</text>
-            <line x1="484" y1="60" x2="500" y2="60" stroke="#1B998B" stroke-width="2.5" />
-
-            <rect x="500" y="34" width="106" height="52" rx="9" fill="#FFFFFF" stroke="#1B998B" stroke-width="1.8" />
-            <text x="553" y="64" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="700">5. Instalación</text>
-            <line x1="606" y1="60" x2="622" y2="60" stroke="#1B998B" stroke-width="2.5" />
-
-            <rect x="622" y="34" width="106" height="52" rx="9" fill="#FFFFFF" stroke="#1B998B" stroke-width="1.8" />
-            <text x="675" y="64" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="700">6. Pruebas</text>
-            <line x1="728" y1="60" x2="744" y2="60" stroke="#1B998B" stroke-width="2.5" />
-
-            <rect x="744" y="34" width="106" height="52" rx="9" fill="#ECFDF5" stroke="#1B998B" stroke-width="2" />
-            <text x="797" y="64" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="700">7. Activación</text>
-            <line x1="850" y1="60" x2="866" y2="60" stroke="#1B998B" stroke-width="2.5" />
-
-            <rect x="866" y="34" width="102" height="52" rx="9" fill="#1B998B" />
-            <text x="917" y="64" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">8. Soporte</text>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Plan de Trabajo Técnico y Presupuesto en GTQ -->
-      <div class="ttg-card p-6 space-y-4">
-        <h2 class="text-xl font-bold text-[#0B2545]">Plan de Trabajo Técnico y Presupuesto Realista (GTQ)</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700">
-          <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200">
-            <h3 class="font-bold text-[#0B2545] mb-1">Personal Requerido</h3>
-            <p class="text-xs sm:text-sm leading-relaxed">Gerente General, Ingeniero de Redes, Especialista en Ciberseguridad, Supervisor Técnico, Técnicos Instaladores, Operadores NOC, Ejecutivo de Servicio al Cliente y Encargado de Logística.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200">
-            <h3 class="font-bold text-[#0B2545] mb-1">Equipo Requerido</h3>
-            <p class="text-xs sm:text-sm leading-relaxed">Routers, switches, OLT/elementos ópticos, firewall, UPS, fusionadora de fibra, medidor de potencia óptica/OTDR, certificador de red, EPP, vehículo utilitario y estaciones NOC.</p>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="bg-[#0B2545] text-white">
-                <th class="p-3 rounded-tl-xl">Rubro</th>
-                <th class="p-3">Descripción</th>
-                <th class="p-3 text-right rounded-tr-xl">Costo Estimado (GTQ)</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200">
-              <tr class="bg-white">
-                <td class="p-3 font-semibold text-[#0B2545]">Nómina operativa y técnica clave</td>
-                <td class="p-3 text-slate-700">Planilla base mensual con prestaciones de ley</td>
-                <td class="p-3 text-right font-semibold">Q68,000.00</td>
-              </tr>
-              <tr class="bg-[#F4F7FA]">
-                <td class="p-3 font-semibold text-[#0B2545]">Insumos de planta externa y CPE</td>
-                <td class="p-3 text-slate-700">Fibra drop, conectores, splitters, ONT/routers y herrajes</td>
-                <td class="p-3 text-right font-semibold">Q18,500.00</td>
-              </tr>
-              <tr class="bg-white">
-                <td class="p-3 font-semibold text-[#0B2545]">Equipo de medición y fusión óptica</td>
-                <td class="p-3 text-slate-700">Fusionadora, medidor óptico, OTDR básico y herramientas</td>
-                <td class="p-3 text-right font-semibold">Q28,000.00</td>
-              </tr>
-              <tr class="bg-[#F4F7FA]">
-                <td class="p-3 font-semibold text-[#0B2545]">Hardware de red, firewall y UPS</td>
-                <td class="p-3 text-slate-700">Enrutamiento, conmutación, seguridad y respaldo energético</td>
-                <td class="p-3 text-right font-semibold">Q34,000.00</td>
-              </tr>
-              <tr class="bg-white">
-                <td class="p-3 font-semibold text-[#0B2545]">Vehículo utilitario y operación</td>
-                <td class="p-3 text-slate-700">Apoyo a instalaciones, combustible y mantenimiento</td>
-                <td class="p-3 text-right font-semibold">Q9,500.00</td>
-              </tr>
-              <tr class="bg-[#F4F7FA]">
-                <td class="p-3 font-semibold text-[#0B2545]">Conectividad troncal, nube y herramientas</td>
-                <td class="p-3 text-slate-700">Enlace, respaldo cloud y plataformas de gestión</td>
-                <td class="p-3 text-right font-semibold">Q14,000.00</td>
-              </tr>
-              <tr class="bg-white">
-                <td class="p-3 font-semibold text-[#0B2545]">Oficina/NOC, servicios y EPP</td>
-                <td class="p-3 text-slate-700">Alquiler, energía, servicios básicos y seguridad laboral</td>
-                <td class="p-3 text-right font-semibold">Q11,000.00</td>
-              </tr>
-              <tr class="bg-[#0B2545] text-white font-bold">
-                <td class="p-3 rounded-bl-xl" colspan="2">Total estimado de referencia</td>
-                <td class="p-3 text-right rounded-br-xl text-[#5EEAD4]">Q184,000.00</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Sistemas de Información y Matriz BCG Visual SVG -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-5 ttg-card p-6 space-y-3">
-          <h2 class="text-xl font-bold text-[#0B2545]">Sistemas de Información</h2>
-          <div class="space-y-2.5 text-xs sm:text-sm text-slate-700">
-            <div class="p-3 rounded-xl bg-[#F4F7FA] border border-slate-200">
-              <strong class="text-[#0B2545]">Odoo ERP:</strong> Gestión administrativa, facturación, inventarios, compras y control de recursos integrados.
-            </div>
-            <div class="p-3 rounded-xl bg-[#F4F7FA] border border-slate-200">
-              <strong class="text-[#0B2545]">Freshdesk:</strong> Gestión de tickets, mesa de ayuda, control de SLA y seguimiento de incidencias.
-            </div>
-            <div class="p-3 rounded-xl bg-[#F4F7FA] border border-slate-200">
-              <strong class="text-[#0B2545]">SuiteCRM:</strong> Administración de prospectos, cotizaciones, clientes y seguimiento comercial.
-            </div>
-            <div class="p-3 rounded-xl bg-[#F4F7FA] border border-slate-200">
-              <strong class="text-[#0B2545]">Zabbix:</strong> Monitoreo continuo de infraestructura, tráfico, disponibilidad, latencia y alertas para el NOC.
-            </div>
-            <div class="p-3 rounded-xl bg-[#F4F7FA] border border-slate-200">
-              <strong class="text-[#0B2545]">The Dude:</strong> Visualización de topologías y mapas de red para diagnóstico rápido de enlaces y nodos.
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 ttg-card p-6 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xl font-bold text-[#0B2545]">Matriz BCG Visual (SVG) y Explicación</h2>
-            <button type="button" onclick="downloadSvg('matriz-bcg-svg', 'ttg-matriz-bcg.svg')" class="px-3 py-1 rounded-lg bg-[#0B2545] text-white text-xs font-semibold cursor-pointer no-print">
-              Descargar BCG SVG
-            </button>
-          </div>
-          <div class="diagram-frame">
-            <svg id="matriz-bcg-svg" viewBox="0 0 640 310" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Matriz BCG TTG">
-              <rect width="640" height="310" rx="12" fill="#F8FAFC" />
-              <text x="368" y="24" text-anchor="middle" fill="#0B2545" font-size="12" font-weight="800">MATRIZ BCG — TELECOMUNICACIONES TRANSPARENTES DE GUATEMALA</text>
-              <text x="18" y="165" text-anchor="middle" fill="#0B2545" font-size="10.5" font-weight="700" transform="rotate(-90 18 165)">CRECIMIENTO DEL MERCADO</text>
-              <text x="225" y="45" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">Participación / Posición Alta</text>
-              <text x="505" y="45" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">Participación / Posición Baja</text>
-
-              <!-- Estrellas -->
-              <rect x="85" y="54" width="280" height="112" rx="10" fill="#ECFDF5" stroke="#1B998B" stroke-width="2" />
-              <text x="100" y="76" fill="#14532D" font-size="12" font-weight="800">ESTRELLAS</text>
-              <text x="100" y="98" fill="#0B2545" font-size="11" font-weight="700">• Fibra Óptica</text>
-              <text x="100" y="116" fill="#0B2545" font-size="11" font-weight="700">• Servicios de Seguridad</text>
-              <text x="100" y="138" fill="#334155" font-size="9.5">Alta demanda; requieren inversión continua</text>
-
-              <!-- Interrogantes -->
-              <rect x="375" y="54" width="248" height="112" rx="10" fill="#EFF6FF" stroke="#0077C8" stroke-width="2" />
-              <text x="390" y="76" fill="#0B2545" font-size="12" font-weight="800">SIGNOS DE INTERROGACIÓN</text>
-              <text x="390" y="98" fill="#0B2545" font-size="11" font-weight="700">• Cloud</text>
-              <text x="390" y="122" fill="#334155" font-size="9.5">Alto crecimiento; requiere estrategia</text>
-              <text x="390" y="136" fill="#334155" font-size="9.5">y especialización progresiva</text>
-
-              <!-- Vacas Lecheras -->
-              <rect x="85" y="176" width="280" height="112" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2" />
-              <text x="100" y="198" fill="#0F766E" font-size="12" font-weight="800">VACAS LECHERAS</text>
-              <text x="100" y="220" fill="#0B2545" font-size="11" font-weight="700">• Enlaces Dedicados</text>
-              <text x="100" y="238" fill="#0B2545" font-size="11" font-weight="700">• Telefonía IP</text>
-              <text x="100" y="260" fill="#334155" font-size="9.5">Ingresos estables y recurrentes</text>
-
-              <!-- Perros -->
-              <rect x="375" y="176" width="248" height="112" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="2" />
-              <text x="390" y="198" fill="#1E293B" font-size="12" font-weight="800">PERROS</text>
-              <text x="390" y="220" fill="#0B2545" font-size="11" font-weight="700">• Hosting</text>
-              <text x="390" y="244" fill="#334155" font-size="9.5">Menor crecimiento; mantener con</text>
-              <text x="390" y="258" fill="#334155" font-size="9.5">eficiencia o como servicio asociado</text>
-            </svg>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <strong>Explicación:</strong> <em>Fibra Óptica</em> y <em>Servicios de Seguridad</em> se ubican en Estrellas por su alta demanda y proyección; <em>Enlaces Dedicados</em> y <em>Telefonía IP</em> en Vacas Lecheras por su recurrencia corporativa; <em>Cloud</em> en Signos de Interrogación por su crecimiento y competencia; y <em>Hosting</em> en Perros como servicio estándar complementario.
-          </p>
-        </div>
-      </div>
-
-      <!-- Dos Extras: 1) Diagrama FTTH completo y 2) Mapa nacional de cobertura de Guatemala -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="ttg-card p-6 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="badge-green px-3 py-1 rounded-full text-xs font-semibold">Extra 1 • Diagrama FTTH Completo</span>
-              <h2 class="text-xl font-bold text-[#0B2545] mt-1">Arquitectura Óptica FTTH (OLT → Splitters → ONT)</h2>
-            </div>
-            <button type="button" onclick="downloadSvg('ftth-completo-svg', 'ttg-diagrama-ftth.svg')" class="px-3 py-1 rounded-lg bg-[#0B2545] text-white text-xs font-semibold cursor-pointer no-print">
-              Descargar FTTH SVG
-            </button>
-          </div>
-          <div class="diagram-frame">
-            <svg id="ftth-completo-svg" viewBox="0 0 540 240" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama FTTH completo">
-              <rect width="540" height="240" rx="12" fill="#F8FAFC" />
-              <rect x="14" y="75" width="118" height="82" rx="10" fill="#0B2545" />
-              <text x="73" y="102" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Oficina Central</text>
-              <text x="73" y="120" text-anchor="middle" fill="#5EEAD4" font-size="10.5" font-weight="700">OLT + ODF</text>
-              <text x="73" y="138" text-anchor="middle" fill="#CBD5E1" font-size="9">Núcleo + NOC</text>
-
-              <line x1="132" y1="116" x2="196" y2="116" stroke="#1B998B" stroke-width="3" />
-              <text x="164" y="106" text-anchor="middle" fill="#0F766E" font-size="8.5" font-weight="700">Feeder</text>
-
-              <rect x="196" y="86" width="94" height="60" rx="8" fill="#FFFFFF" stroke="#0B2545" stroke-width="2" />
-              <text x="243" y="112" text-anchor="middle" fill="#0B2545" font-size="10.5" font-weight="700">Splitter 1</text>
-              <text x="243" y="128" text-anchor="middle" fill="#475569" font-size="9">Distribución</text>
-
-              <line x1="290" y1="100" x2="340" y2="50" stroke="#1B998B" stroke-width="2" />
-              <line x1="290" y1="116" x2="340" y2="116" stroke="#1B998B" stroke-width="2" />
-              <line x1="290" y1="132" x2="340" y2="182" stroke="#1B998B" stroke-width="2" />
-
-              <rect x="340" y="28" width="80" height="44" rx="7" fill="#ECFDF5" stroke="#1B998B" stroke-width="1.8" />
-              <text x="380" y="54" text-anchor="middle" fill="#0F766E" font-size="9.5" font-weight="700">Splitter 2</text>
-
-              <rect x="340" y="94" width="80" height="44" rx="7" fill="#ECFDF5" stroke="#1B998B" stroke-width="1.8" />
-              <text x="380" y="120" text-anchor="middle" fill="#0F766E" font-size="9.5" font-weight="700">NAP / Acometida</text>
-
-              <rect x="340" y="160" width="80" height="44" rx="7" fill="#ECFDF5" stroke="#1B998B" stroke-width="1.8" />
-              <text x="380" y="186" text-anchor="middle" fill="#0F766E" font-size="9.5" font-weight="700">Drop Óptico</text>
-
-              <line x1="420" y1="50" x2="444" y2="50" stroke="#0B2545" stroke-width="2" />
-              <rect x="444" y="28" width="82" height="44" rx="7" fill="#0B2545" />
-              <text x="485" y="48" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">ONT</text>
-              <text x="485" y="62" text-anchor="middle" fill="#5EEAD4" font-size="8.5">Hogar</text>
-
-              <line x1="420" y1="116" x2="444" y2="116" stroke="#0B2545" stroke-width="2" />
-              <rect x="444" y="94" width="82" height="44" rx="7" fill="#0B2545" />
-              <text x="485" y="114" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">ONT</text>
-              <text x="485" y="128" text-anchor="middle" fill="#5EEAD4" font-size="8.5">Empresa</text>
-
-              <line x1="420" y1="182" x2="444" y2="182" stroke="#0B2545" stroke-width="2" />
-              <rect x="444" y="160" width="82" height="44" rx="7" fill="#0B2545" />
-              <text x="485" y="180" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">ONT / LAN</text>
-              <text x="485" y="194" text-anchor="middle" fill="#5EEAD4" font-size="8.5">Pyme / Sede</text>
-            </svg>
-          </div>
-          <p class="text-xs text-slate-700">Recorrido de la señal óptica desde la OLT en oficina central y splitters de distribución hasta la ONT en el usuario final.</p>
-        </div>
-
-        <div class="ttg-card p-6 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="badge-navy px-3 py-1 rounded-full text-xs font-semibold">Extra 2 • Mapa Nacional de Cobertura de Guatemala</span>
-              <h2 class="text-xl font-bold text-[#0B2545] mt-1">Cobertura Regional y Departamental en Guatemala</h2>
-            </div>
-            <button type="button" onclick="downloadSvg('mapa-guatemala-svg', 'ttg-mapa-cobertura-guatemala.svg')" class="px-3 py-1 rounded-lg bg-[#0B2545] text-white text-xs font-semibold cursor-pointer no-print">
-              Descargar Mapa SVG
-            </button>
-          </div>
-          <div class="diagram-frame">
-            <svg id="mapa-guatemala-svg" viewBox="0 0 540 240" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa nacional de cobertura de Guatemala">
-              <rect width="540" height="240" rx="12" fill="#F8FAFC" />
-              <!-- Contorno estilizado de Guatemala -->
-              <path d="M120 34 L250 28 L272 64 L350 84 L334 122 L286 132 L262 178 L188 200 L132 168 L104 110 Z" fill="#FFFFFF" stroke="#0B2545" stroke-width="2.4" />
-
-              <!-- Nodos regionales -->
-              <circle cx="215" cy="122" r="15" fill="#0B2545" />
-              <text x="215" y="126" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="800">AMG</text>
-
-              <circle cx="156" cy="112" r="9" fill="#1B998B" />
-              <text x="136" y="102" fill="#0B2545" font-size="8" font-weight="700">Quetzaltenango</text>
-
-              <circle cx="208" cy="166" r="9" fill="#2E7D32" />
-              <text x="195" y="186" fill="#14532D" font-size="8" font-weight="700">Escuintla / Sur</text>
-
-              <circle cx="294" cy="104" r="9" fill="#1B998B" />
-              <text x="276" y="92" fill="#0B2545" font-size="8" font-weight="700">Oriente / Izabal</text>
-
-              <circle cx="202" cy="56" r="9" fill="#2E7D32" />
-              <text x="180" y="45" fill="#14532D" font-size="8" font-weight="700">Petén / Norte</text>
-
-              <line x1="215" y1="122" x2="156" y2="112" stroke="#1B998B" stroke-width="2" stroke-dasharray="4 3" />
-              <line x1="215" y1="122" x2="208" y2="166" stroke="#2E7D32" stroke-width="2" stroke-dasharray="4 3" />
-              <line x1="215" y1="122" x2="294" y2="104" stroke="#1B998B" stroke-width="2" stroke-dasharray="4 3" />
-              <line x1="215" y1="122" x2="202" y2="56" stroke="#2E7D32" stroke-width="2" stroke-dasharray="4 3" />
-
-              <!-- Leyenda -->
-              <rect x="366" y="28" width="160" height="184" rx="10" fill="#FFFFFF" stroke="#CBD5E1" />
-              <text x="378" y="49" fill="#0B2545" font-size="10.5" font-weight="800">Leyenda de Cobertura</text>
-              <circle cx="384" cy="70" r="5" fill="#0B2545" />
-              <text x="396" y="74" fill="#334155" font-size="8.8">Área Metropolitana</text>
-              <circle cx="384" cy="94" r="5" fill="#1B998B" />
-              <text x="396" y="98" fill="#334155" font-size="8.8">Occidente y Oriente</text>
-              <circle cx="384" cy="118" r="5" fill="#2E7D32" />
-              <text x="396" y="122" fill="#334155" font-size="8.8">Sur y Norte / Expansión</text>
-              <text x="378" y="148" fill="#475569" font-size="8.2">FTTH, enlaces dedicados</text>
-              <text x="378" y="161" fill="#475569" font-size="8.2">y validación de factibilidad</text>
-              <text x="378" y="174" fill="#475569" font-size="8.2">en los 22 departamentos</text>
-              <text x="378" y="187" fill="#475569" font-size="8.2">de Guatemala.</text>
-            </svg>
-          </div>
-          <p class="text-xs text-slate-700">Esquema de cobertura prioritaria y corredores de expansión de TTG en Guatemala.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- PÁGINA 3: VIDEO CORPORATIVO                                           -->
-    <!-- ===================================================================== -->
-    <section id="page-pagina-3" class="page-section hidden space-y-8">
-      <div class="ttg-card p-6 sm:p-8 border-l-8 border-l-[#0B2545]">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="badge-green px-3 py-1 rounded-full text-xs font-semibold">Página 3 • Video Corporativo Comercial (4:30)</span>
-            <h1 class="text-2xl sm:text-3xl font-black text-[#0B2545] mt-2">
-              Guion Comercial de Telecomunicaciones Transparentes de Guatemala (TTG)
-            </h1>
-          </div>
-          <span class="badge-navy px-3 py-1 rounded-full text-xs font-semibold">Duración: 4 min 30 seg • 8 Slides</span>
-        </div>
-        <p class="text-sm sm:text-base text-slate-700 mt-2">
-          Guion comercial enfocado en vender la propuesta de <strong>TTG</strong> (“Conectividad clara para todos”) y sus soluciones.
-        </p>
-      </div>
-
-      <!-- 8 Diapositivas -->
-      <div class="ttg-card p-6 space-y-4">
-        <h2 class="text-xl font-bold text-[#0B2545]">Desglose del Guion Comercial (Slide 1 a Slide 8)</h2>
-        <div id="slides-grid" class="space-y-4"></div>
-      </div>
-
-      <!-- Reproductor al final de la página para agregar el video explicativo -->
-      <div id="video-player-section" class="ttg-card p-6 space-y-4 border-t-4 border-t-[#1B998B]">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="badge-green px-3 py-1 rounded-full text-xs font-semibold">Video Explicativo / Comercial Final</span>
-            <h2 class="text-xl font-bold text-[#0B2545] mt-1">Reproductor Integrado en GitHub Pages</h2>
-          </div>
-          <span class="text-xs text-slate-500">Archivo <code class="bg-slate-100 px-1 rounded">video-ttg.mp4</code> o enlace YouTube / Drive</span>
-        </div>
-
-        <div id="video-native-wrapper" class="rounded-2xl overflow-hidden bg-[#071930] border border-slate-800">
-          <video id="video-native" controls preload="metadata" class="w-full max-h-[450px] object-contain bg-black">
-            <source src="video-ttg.mp4" type="video/mp4" />
-            Tu navegador no soporta reproducción de video HTML5.
-          </video>
-        </div>
-
-        <div id="video-iframe-wrapper" class="hidden rounded-2xl overflow-hidden border border-slate-200 aspect-video"></div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 no-print text-xs sm:text-sm">
-          <div>
-            <label for="input-video-url" class="block font-semibold text-[#0B2545] mb-1">
-              Pegar enlace (.mp4, YouTube o Google Drive):
-            </label>
-            <div class="flex gap-2">
-              <input
-                id="input-video-url"
-                type="text"
-                placeholder="Ej. video-ttg.mp4 o https://youtu.be/..."
-                class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-slate-800 focus:outline-none focus:border-[#1B998B]"
-              />
-              <button id="btn-apply-video-url" type="button" class="px-4 py-2 rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white font-semibold cursor-pointer">
-                Cargar
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <label for="input-video-file" class="block font-semibold text-[#0B2545] mb-1">
-              O seleccionar archivo local (.mp4 / .webm):
-            </label>
-            <input
-              id="input-video-file"
-              type="file"
-              accept="video/*"
-              class="block w-full text-xs text-slate-700 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:font-semibold file:bg-[#1B998B] file:text-white hover:file:bg-[#158074] cursor-pointer"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- PÁGINA 4: ANEXOS                                                      -->
-    <!-- ===================================================================== -->
-    <section id="page-pagina-4" class="page-section hidden space-y-8">
-      <div class="ttg-card p-6 sm:p-8 border-l-8 border-l-[#2E7D32]">
-        <span class="badge-green px-3 py-1 rounded-full text-xs font-semibold">Página 4 • Anexos</span>
-        <h1 class="text-2xl sm:text-3xl font-black text-[#0B2545] mt-2">
-          5 Conclusiones, 5 Recomendaciones, E-grafía y Bibliografía APA 7
-        </h1>
-      </div>
-
-      <div class="ttg-card p-6 space-y-4">
-        <h2 class="text-xl font-bold text-[#0B2545]">5 Conclusiones Extensas</h2>
-        <div id="conclusions-list" class="space-y-3 text-sm text-slate-700"></div>
-      </div>
-
-      <div class="ttg-card p-6 space-y-4">
-        <h2 class="text-xl font-bold text-[#0B2545]">5 Recomendaciones Extensas</h2>
-        <div id="recommendations-list" class="space-y-3 text-sm text-slate-700"></div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="ttg-card p-6 space-y-3">
-          <h2 class="text-xl font-bold text-[#0B2545]">E-grafía Completa (Fuentes Oficiales)</h2>
-          <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
-            <li><strong>SIT:</strong> <a href="https://www.sit.gob.gt/" target="_blank" rel="noopener noreferrer" class="text-[#1B998B] underline font-medium">https://www.sit.gob.gt/</a></li>
-            <li><strong>UIT:</strong> <a href="https://www.itu.int/" target="_blank" rel="noopener noreferrer" class="text-[#1B998B] underline font-medium">https://www.itu.int/</a></li>
-            <li><strong>SAT:</strong> <a href="https://portal.sat.gob.gt/" target="_blank" rel="noopener noreferrer" class="text-[#1B998B] underline font-medium">https://portal.sat.gob.gt/</a></li>
-            <li><strong>Registro Mercantil:</strong> <a href="https://www.registromercantil.gob.gt/" target="_blank" rel="noopener noreferrer" class="text-[#1B998B] underline font-medium">https://www.registromercantil.gob.gt/</a></li>
-            <li><strong>MARN:</strong> <a href="https://www.marn.gob.gt/" target="_blank" rel="noopener noreferrer" class="text-[#1B998B] underline font-medium">https://www.marn.gob.gt/</a></li>
-            <li><strong>Gobierno de Guatemala:</strong> <a href="https://guatemala.gob.gt/" target="_blank" rel="noopener noreferrer" class="text-[#1B998B] underline font-medium">https://guatemala.gob.gt/</a></li>
-            <li><strong>CITEL:</strong> <a href="https://www.citel.oas.org/" target="_blank" rel="noopener noreferrer" class="text-[#1B998B] underline font-medium">https://www.citel.oas.org/</a></li>
-            <li><strong>COMTELCA:</strong> <a href="https://www.comtelca.org/" target="_blank" rel="noopener noreferrer" class="text-[#1B998B] underline font-medium">https://www.comtelca.org/</a></li>
-          </ul>
-        </div>
-
-        <div class="ttg-card p-6 space-y-3">
-          <h2 class="text-xl font-bold text-[#0B2545]">Bibliografía en Formato APA 7</h2>
-          <div class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <p class="pl-6 -indent-6">Comisión Interamericana de Telecomunicaciones. (s. f.). <em>Comisión Interamericana de Telecomunicaciones (CITEL)</em>. Organización de los Estados Americanos. https://www.citel.oas.org/</p>
-            <p class="pl-6 -indent-6">Comisión Técnica Regional de Telecomunicaciones. (s. f.). <em>Comisión Técnica Regional de Telecomunicaciones (COMTELCA)</em>. https://www.comtelca.org/</p>
-            <p class="pl-6 -indent-6">Congreso de la República de Guatemala. (1992). <em>Ley Reguladora del Uso y Captación de Señales Vía Satélite y su Distribución por Cable</em> (Decreto número 41-92).</p>
-            <p class="pl-6 -indent-6">Congreso de la República de Guatemala. (1996). <em>Ley General de Telecomunicaciones</em> (Decreto número 94-96).</p>
-            <p class="pl-6 -indent-6">Congreso de la República de Guatemala. (2002). <em>Reformas a la Ley General de Telecomunicaciones</em> (Decreto número 47-2002).</p>
-            <p class="pl-6 -indent-6">Gobierno de la República de Guatemala. (s. f.). <em>Gobierno de Guatemala</em>. https://guatemala.gob.gt/</p>
-            <p class="pl-6 -indent-6">Ministerio de Ambiente y Recursos Naturales. (s. f.). <em>Ministerio de Ambiente y Recursos Naturales (MARN)</em>. https://www.marn.gob.gt/</p>
-            <p class="pl-6 -indent-6">Registro Mercantil General de la República de Guatemala. (s. f.). <em>Registro Mercantil</em>. https://www.registromercantil.gob.gt/</p>
-            <p class="pl-6 -indent-6">Superintendencia de Administración Tributaria. (s. f.). <em>Superintendencia de Administración Tributaria (SAT)</em>. https://portal.sat.gob.gt/</p>
-            <p class="pl-6 -indent-6">Superintendencia de Telecomunicaciones. (s. f.). <em>Superintendencia de Telecomunicaciones (SIT)</em>. https://www.sit.gob.gt/</p>
-            <p class="pl-6 -indent-6">Unión Internacional de Telecomunicaciones. (s. f.). <em>Unión Internacional de Telecomunicaciones (UIT)</em>. https://www.itu.int/</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- GUÍA VISUAL Y MONTAJE                                                 -->
-    <!-- ===================================================================== -->
-    <section id="page-guia" class="page-section hidden space-y-8">
-      <div class="ttg-card p-6 sm:p-8 border-l-8 border-l-[#0B2545]">
-        <span class="badge-navy px-3 py-1 rounded-full text-xs font-semibold">Guía Visual y Montaje en GitHub Pages</span>
-        <h1 class="text-2xl sm:text-3xl font-black text-[#0B2545] mt-2">
-          Distribución Visual, Ubicación de Recursos, Navegación y Exportación de Diagramas
-        </h1>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700">
-        <div class="ttg-card p-6 space-y-2.5">
-          <h2 class="text-lg font-bold text-[#0B2545]">1. Distribución Visual y Diseño de Navegación</h2>
-          <p class="leading-relaxed">La aplicación organiza la navegación en la barra superior con acceso directo a <strong>Inicio</strong>, <strong>Página 1: Parte Investigativa</strong>, <strong>Página 2: Entregable Administrativo</strong>, <strong>Página 3: Video Corporativo</strong>, <strong>Página 4: Anexos</strong> y <strong>Guía Visual y Montaje</strong>, con tarjetas, tablas, encabezados y botones responsivos.</p>
-          <p class="leading-relaxed">El estilo corporativo emplea <strong>azul oscuro (#0B2545)</strong>, <strong>verde (#1B998B / #2E7D32)</strong> y <strong>blanco (#FFFFFF)</strong> con tipografía Inter, simulando una presentación institucional y académica de nivel profesional.</p>
-        </div>
-
-        <div class="ttg-card p-6 space-y-2.5">
-          <h2 class="text-lg font-bold text-[#0B2545]">2. Dónde Colocar Imágenes, Infografías y Diagramas</h2>
-          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
-            <li><strong>Logo e imagen de portada:</strong> Encabezado y portada de <em>Inicio</em> (archivo <code class="bg-slate-100 px-1 rounded">logo-ttg.png</code>).</li>
-            <li><strong>Infografías:</strong> <em>Inicio</em> (Presentación empresarial) y <em>Página 1</em> (Marco legal, Organismos internacionales, Función de la SIT, Creación de empresa, Empresa verde y Clima organizacional).</li>
-            <li><strong>Diagramas:</strong> <em>Página 2</em> (Organigrama, Flujo de procesos operativo, Matriz BCG, Diagrama FTTH completo y Mapa nacional de cobertura de Guatemala).</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Exportación directa de cada diagrama SVG -->
-      <div class="ttg-card p-6 space-y-4 no-print">
-        <h2 class="text-xl font-bold text-[#0B2545]">3. Descargar Diagramas e Infografías SVG por Separado</h2>
-        <p class="text-xs sm:text-sm text-slate-600">
-          Cada botón descarga el archivo <code class="bg-slate-100 px-1 rounded">.svg</code> nítido para adjuntarlo en informes, presentaciones o repositorios:
-        </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-          <button type="button" onclick="downloadSvg('infografia-presentacion-svg', 'ttg-infografia-presentacion.svg')" class="p-3 rounded-xl bg-[#F4F7FA] hover:bg-slate-200 border border-slate-300 text-left font-bold text-[#0B2545] cursor-pointer">
-            Infografía Presentación Empresarial (.svg)
-          </button>
-          <button type="button" onclick="downloadSvg('infografia-marco-legal-svg', 'ttg-infografia-marco-legal.svg')" class="p-3 rounded-xl bg-[#F4F7FA] hover:bg-slate-200 border border-slate-300 text-left font-bold text-[#0B2545] cursor-pointer">
-            Infografía Marco Legal (.svg)
-          </button>
-          <button type="button" onclick="downloadSvg('infografia-organismos-svg', 'ttg-infografia-organismos.svg')" class="p-3 rounded-xl bg-[#F4F7FA] hover:bg-slate-200 border border-slate-300 text-left font-bold text-[#0B2545] cursor-pointer">
-            Infografía Organismos Internacionales (.svg)
-          </button>
-          <button type="button" onclick="downloadSvg('infografia-sit-svg', 'ttg-infografia-sit.svg')" class="p-3 rounded-xl bg-[#F4F7FA] hover:bg-slate-200 border border-slate-300 text-left font-bold text-[#0B2545] cursor-pointer">
-            Infografía Función de la SIT (.svg)
-          </button>
-          <button type="button" onclick="downloadSvg('infografia-creacion-svg', 'ttg-infografia-creacion-empresa.svg')" class="p-3 rounded-xl bg-[#F4F7FA] hover:bg-slate-200 border border-slate-300 text-left font-bold text-[#0B2545] cursor-pointer">
-            Infografía Creación de Empresa (.svg)
-          </button>
-          <button type="button" onclick="downloadSvg('infografia-verde-svg', 'ttg-infografia-empresa-verde.svg')" class="p-3 rounded-xl bg-[#F0FDF4] hover:bg-emerald-100 border border-emerald-300 text-left font-bold text-[#14532D] cursor-pointer">
-            Infografía Empresa Verde (.svg)
-          </button>
-          <button type="button" onclick="downloadSvg('infografia-clima-svg', 'ttg-infografia-clima-organizacional.svg')" class="p-3 rounded-xl bg-[#F4F7FA] hover:bg-slate-200 border border-slate-300 text-left font-bold text-[#0B2545] cursor-pointer">
-            Infografía Clima Organizacional (.svg)
-          </button>
-          <button type="button" onclick="downloadSvg('organigrama-svg', 'ttg-organigrama.svg')" class="p-3 rounded-xl bg-[#F4F7FA] hover:bg-slate-200 border border-slate-300 text-left font-bold text-[#0B2545] cursor-pointer">
-            Organigrama Profesional TTG (.svg)
-          </button>
-          <button type="button" onclick="downloadSvg('flujo-operativo-svg', 'ttg-flujo-operativo.svg')" class="p-3 rounded-xl bg-[#F4F7FA] hover:bg-slate-200 border border-slate-300 text-left font-bold text-[#0B2545] cursor-pointer">
-            Flujo de Procesos Operativo (.svg)
-          </button>
-          <button type="button" onclick="downloadSvg('matriz-bcg-svg', 'ttg-matriz-bcg.svg')" class="p-3 rounded-xl bg-[#F4F7FA] hover:bg-slate-200 border border-slate-300 text-left font-bold text-[#0B2545] cursor-pointer">
-            Matriz BCG TTG (.svg)
-          </button>
-          <button type="button" onclick="downloadSvg('ftth-completo-svg', 'ttg-diagrama-ftth.svg')" class="p-3 rounded-xl bg-[#F0FDF4] hover:bg-emerald-100 border border-emerald-300 text-left font-bold text-[#14532D] cursor-pointer">
-            Diagrama FTTH Completo (.svg)
-          </button>
-          <button type="button" onclick="downloadSvg('mapa-guatemala-svg', 'ttg-mapa-cobertura-guatemala.svg')" class="p-3 rounded-xl bg-[#F4F7FA] hover:bg-slate-200 border border-slate-300 text-left font-bold text-[#0B2545] cursor-pointer">
-            Mapa Cobertura Guatemala (.svg)
-          </button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Pie de página -->
-  <footer class="bg-[#0B2545] text-slate-200 py-6 px-4 mt-10 no-print">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
-      <div>
-        <p class="font-bold text-white">Telecomunicaciones Transparentes de Guatemala (TTG)</p>
-        <p class="text-[#5EEAD4]">“Conectividad clara para todos”</p>
-      </div>
-      <div class="text-slate-300 text-center sm:text-right">
-        <p>Azul Oscuro (#0B2545) • Verde (#1B998B / #2E7D32) • Blanco (#FFFFFF)</p>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const JOBS = [
-      {
-        title: "Gerente General",
-        academic: "Ingeniería en Telecomunicaciones, Administración de Empresas o carrera afín; deseable posgrado en gerencia o gestión.",
-        experience: "Experiencia directiva o gerencial en empresas de telecomunicaciones, tecnología o servicios.",
-        competencies: "Liderazgo estratégico, toma de decisiones basada en indicadores, visión financiera, negociación y ética.",
-        functions: "Dirigir el plan estratégico, aprobar presupuestos y políticas, representar a TTG y coordinar las áreas."
-      },
-      {
-        title: "Ingeniero de Redes",
-        academic: "Ingeniería en Telecomunicaciones, Redes o Sistemas con especialización en redes y transporte.",
-        experience: "Experiencia en diseño, configuración y administración de redes ópticas, routing, switching y enlaces dedicados.",
-        competencies: "Análisis avanzado de fallas, dominio de topologías, documentación técnica y coordinación.",
-        functions: "Diseñar arquitecturas de red, configurar equipos, optimizar latencia y disponibilidad y validar ingeniería."
-      },
-      {
-        title: "Especialista en Ciberseguridad",
-        academic: "Ingeniería en Sistemas, Telecomunicaciones o Ciberseguridad con formación especializada en seguridad informática.",
-        experience: "Experiencia en seguridad perimetral, firewalls, segmentación, gestión de vulnerabilidades y respuesta a incidentes.",
-        competencies: "Pensamiento preventivo, confidencialidad, rigor técnico, respuesta ante incidentes y comunicación de riesgos.",
-        functions: "Implementar controles de seguridad, supervisar alertas, evaluar vulnerabilidades y proteger redes y servicios cloud."
-      },
-      {
-        title: "Técnico Instalador",
-        academic: "Bachillerato o carrera técnica en electrónica, electricidad, computación o redes/telecomunicaciones.",
-        experience: "Experiencia práctica en tendido de fibra óptica/cableado, instalación de equipos terminales y mediciones básicas.",
-        competencies: "Precisión técnica, cumplimiento de seguridad industrial, orden, puntualidad y buen trato al cliente.",
-        functions: "Instalar acometidas y equipos terminales, medir señal/potencia óptica, verificar enlace y registrar evidencia."
-      },
-      {
-        title: "Supervisor Técnico",
-        academic: "Ingeniería en Telecomunicaciones o carrera técnica con amplia experiencia en campo.",
-        experience: "Experiencia supervisando cuadrillas de instalación, mantenimiento de planta externa y atención de averías.",
-        competencies: "Liderazgo de campo, planificación, control de calidad, prevención de riesgos y resolución rápida.",
-        functions: "Programar rutas y asignaciones, auditar calidad y seguridad en campo, gestionar averías y reportar indicadores."
-      },
-      {
-        title: "Operador NOC",
-        academic: "Estudiante avanzado o profesional de Ingeniería en Telecomunicaciones, Redes o Sistemas.",
-        experience: "Experiencia en monitoreo de redes, centros de operaciones (NOC), gestión de alarmas o diagnóstico técnico.",
-        competencies: "Atención al detalle, disciplina en turnos, diagnóstico rápido, redacción clara y escalamiento.",
-        functions: "Monitorear red y servicios 24/7, clasificar alertas, realizar diagnósticos iniciales, abrir tickets y coordinar respuestas."
-      },
-      {
-        title: "Ejecutivo de Servicio al Cliente",
-        academic: "Estudios universitarios o técnicos en administración, comunicación, servicio al cliente o áreas afines.",
-        experience: "Experiencia en atención al cliente, soporte inicial o gestión de cuentas en empresas de servicios o telecomunicaciones.",
-        competencies: "Empatía, escucha activa, claridad comunicativa, resolución de conflictos y manejo de sistemas de atención.",
-        functions: "Atender consultas y reportes, registrar y dar seguimiento a tickets, informar con transparencia y medir satisfacción."
-      },
-      {
-        title: "Encargado de Logística",
-        academic: "Licenciatura o carrera técnica en logística, administración, contabilidad o ingeniería industrial.",
-        experience: "Experiencia en control de inventarios, gestión de bodega, despacho de insumos o abastecimiento técnico.",
-        competencies: "Orden, exactitud en registros, planificación de stock, negociación con proveedores y control documental.",
-        functions: "Administrar inventario de materiales y equipos, controlar entradas/salidas y asignaciones y prevenir faltantes."
-      }
-    ];
-
-    const SLIDES = [
-      {
-        slide: "Slide 1: Portada",
-        time: "0:00 – 0:35",
-        visual: "Encabezado en azul oscuro y verde esmeralda con el logo de TTG y el eslogan “Conectividad clara para todos”.",
-        text: "Telecomunicaciones Transparentes de Guatemala (TTG) — Conectividad clara para todos.",
-        script: "Cuando la conectividad es clara, confiable y honesta, todo fluye mejor. Bienvenidos a Telecomunicaciones Transparentes de Guatemala, TTG: conectividad clara para todos.",
-        image: "Logo de TTG sobre fondo tecnológico en azul oscuro y verde con haces ópticos.",
-        animation: "Entrada suave (fade in) del fondo y aparición limpia del logo y eslogan."
-      },
-      {
-        slide: "Slide 2: Quiénes somos",
-        time: "0:35 – 1:10",
-        visual: "Diseño limpio en blanco, azul oscuro y verde destacando la identidad, misión y transparencia de TTG.",
-        text: "Quiénes somos: Ingeniería, claridad y sostenibilidad al servicio de Guatemala.",
-        script: "En TTG nacimos para ofrecer telecomunicaciones sin letras pequeñas. Combinamos ingeniería, ética y compromiso ambiental para responder con hechos.",
-        image: "Equipo técnico y profesional trabajando en redes y telecomunicaciones.",
-        animation: "Desplazamiento suave de los bloques de identidad con énfasis en los valores."
-      },
-      {
-        slide: "Slide 3: Servicios",
-        time: "1:10 – 1:55",
-        visual: "Cuadrícula de tarjetas con las 7 líneas de servicio en azul oscuro y verde.",
-        text: "Fibra Óptica FTTH • Telefonía IP • Enlaces Dedicados • Cloud • NOC • Ciberseguridad • Infraestructura de Redes.",
-        script: "Desde fibra óptica FTTH y enlaces dedicados simétricos, hasta telefonía IP empresarial, servicios cloud, monitoreo NOC 24/7, ciberseguridad e infraestructura de red, TTG reúne las soluciones que tu operación necesita.",
-        image: "Centro de monitoreo NOC y equipos de red de alta capacidad.",
-        animation: "Aparición escalonada de cada tarjeta de servicio en secuencia fluida."
-      },
-      {
-        slide: "Slide 4: Beneficios",
-        time: "1:55 – 2:35",
-        visual: "Bloques de valor enfocados en transparencia, continuidad y respaldo técnico.",
-        text: "Condiciones claras • Monitoreo proactivo • Soluciones integradas • Atención resolutiva.",
-        script: "Con TTG sabes qué contratas, cómo rinde tu red y con quién cuentas. Menos rodeos, mayor visibilidad del servicio y un socio comprometido con tu continuidad.",
-        image: "Indicadores de red y soporte técnico atendiendo requerimientos.",
-        animation: "Resaltado progresivo de cada beneficio con acentos en verde."
-      },
-      {
-        slide: "Slide 5: Organigrama",
-        time: "2:35 – 3:10",
-        visual: "Esquema jerárquico desde Dirección General hacia Finanzas, Comercial, Operaciones, Tecnología, Recursos Humanos, Servicio al Cliente y Logística.",
-        text: "Dirección General | Finanzas • Comercial • Operaciones • Tecnología • RR. HH. • Servicio al Cliente • Logística.",
-        script: "Detrás de cada enlace estable hay una organización bien estructurada. Desde Dirección General y nuestras siete áreas, cada equipo trabaja coordinado para respaldar a nuestros clientes.",
-        image: "Organigrama corporativo de TTG y coordinación entre áreas.",
-        animation: "Revelado jerárquico de arriba hacia abajo conectando dirección y áreas."
-      },
-      {
-        slide: "Slide 6: Infraestructura FTTH",
-        time: "3:10 – 3:50",
-        visual: "Diagrama visual de fibra óptica desde la oficina central (OLT) y splitters hasta la ONT en hogares y empresas.",
-        text: "Oficina Central / OLT → Splitters Ópticos → ONT → Hogar y Empresa.",
-        script: "Nuestra arquitectura FTTH lleva la señal óptica desde la oficina central, a través de splitters ópticos, hasta la ONT en tu hogar o empresa, brindando alta capacidad, baja latencia y estabilidad.",
-        image: "Diagrama de red FTTH PON y fibra óptica de alta precisión.",
-        animation: "Recorrido animado de señal a lo largo de la ruta óptica desde OLT hasta ONT."
-      },
-      {
-        slide: "Slide 7: Empresa verde",
-        time: "3:50 – 4:15",
-        visual: "Paneles en tonos verdes y blancos resaltando eficiencia energética, reciclaje electrónico y digitalización.",
-        text: "Empresa Verde: Eficiencia energética, gestión de residuos tecnológicos y procesos digitales.",
-        script: "Crecer también significa cuidar el entorno. En TTG impulsamos eficiencia energética, rutas optimizadas, digitalización y manejo responsable de residuos electrónicos.",
-        image: "Elementos verdes y tecnología eficiente representando sostenibilidad.",
-        animation: "Transición suave hacia tonos verdes con aparición ordenada de las acciones."
-      },
-      {
-        slide: "Slide 8: Cierre comercial",
-        time: "4:15 – 4:30",
-        visual: "Cierre institucional con el logo de TTG, eslogan e invitación a solicitar asesoría o cotización.",
-        text: "Telecomunicaciones Transparentes de Guatemala (TTG) — Conectividad clara para todos. ¡Conecta con claridad!",
-        script: "Da el siguiente paso hacia una conectividad confiable, clara y hecha para crecer contigo. Telecomunicaciones Transparentes de Guatemala: conectividad clara para todos.",
-        image: "Cierre con logo de TTG sobre fondo azul oscuro y verde.",
-        animation: "Aparición limpia del llamado a la acción y cierre suave."
-      }
-    ];
-
-    const CONCLUSIONS = [
-      "La transparencia operativa y técnica es clave para generar confianza en las telecomunicaciones, ya que permite al cliente conocer el alcance del servicio, su desempeño real y los compromisos de soporte sin ambigüedades.",
-      "La integración de conectividad óptica (FTTH y enlaces dedicados) con telefonía IP, servicios cloud, monitoreo NOC, ciberseguridad e infraestructura de red responde a las necesidades actuales de hogares y empresas al reducir la fragmentación de proveedores.",
-      "El cumplimiento del marco legal y regulatorio en Guatemala —incluyendo la Ley General de Telecomunicaciones, la ley sobre señales vía satélite y cable, el Decreto 47-2002, el reglamento de sistemas satelitales y los registros ante SAT, Registro Mercantil, MARN y SIT— es fundamental para operar con legalidad y sostenibilidad.",
-      "Una administración ordenada, con departamentalización clara, perfiles de puesto definidos, contratos laborales transparentes, sistemas de información integrados y un clima organizacional positivo, fortalece la ejecución técnica diaria.",
-      "La adopción de acciones de empresa verde y la planificación estratégica mediante el análisis FODA y la matriz BCG permiten equilibrar el crecimiento del negocio con la eficiencia y la responsabilidad ambiental."
-    ];
-
-    const RECOMMENDATIONS = [
-      "Establecer indicadores claros de disponibilidad, latencia y tiempos de atención desde el inicio de la operación, presentando reportes comprensibles para reforzar la transparencia con los clientes.",
-      "Aplicar protocolos estrictos de seguridad ocupacional, uso de EPP y control de calidad en instalaciones de fibra óptica y redes para proteger al personal y asegurar la estabilidad de la red.",
-      "Priorizar el despliegue de red y la asignación de recursos en zonas con factibilidad técnica y demanda comprobada, optimizando la inversión inicial y la logística de materiales.",
-      "Mantener un seguimiento periódico de los requisitos legales, fiscales, ambientales y regulatorios para asegurar que toda la documentación de TTG esté actualizada.",
-      "Promover la capacitación continua, la comunicación abierta y el equilibrio en los turnos del NOC y de campo para consolidar un clima organizacional positivo y retener talento capacitado."
-    ];
-
-    function showToast(msg) {
-      const box = document.getElementById("toast-box");
-      const text = document.getElementById("toast-msg");
-      text.textContent = msg;
-      box.classList.remove("hidden");
-      clearTimeout(window.__ttgToastTimer);
-      window.__ttgToastTimer = setTimeout(() => box.classList.add("hidden"), 3000);
+    /* Secciones principales */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
     }
 
-    function navigateTo(pageKey) {
-      document.querySelectorAll(".page-section").forEach((sec) => sec.classList.add("hidden"));
-      const target = document.getElementById("page-" + pageKey);
-      if (target) target.classList.remove("hidden");
-
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        if (btn.getAttribute("data-page") === pageKey) {
-          btn.classList.add("active");
-          btn.classList.remove("text-slate-700", "hover:bg-slate-100");
-        } else {
-          btn.classList.remove("active");
-          btn.classList.add("text-slate-700", "hover:bg-slate-100");
-        }
-      });
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    .page-section.active {
+      display: block;
     }
 
-    function downloadSvg(svgId, filename) {
-      const svgEl = document.getElementById(svgId);
-      if (!svgEl) return;
-      const serializer = new XMLSerializer();
-      const source = serializer.serializeToString(svgEl);
-      const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("Descargado: " + filename);
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    function extractYouTubeId(url) {
-      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      return m ? m[1] : null;
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem;
     }
 
-    function extractDriveId(url) {
-      const m = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-      return m ? m[1] : null;
+    /* Portada / Hero */
+    .hero {
+      background: linear-gradient(125deg, var(--navy-dark) 0%, var(--navy) 58%, #0d3b66 100%);
+      color: var(--white);
+      padding: 3.5rem 1.25rem;
+      border-bottom: 4px solid var(--green);
     }
 
-    function renderAll() {
-      document.getElementById("jobs-grid").innerHTML = JOBS.map((j) => `
-        <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200 space-y-1.5 text-xs sm:text-sm text-slate-700">
-          <h3 class="text-base font-bold text-[#0B2545]">${j.title}</h3>
-          <p><strong>Formación académica:</strong> ${j.academic}</p>
-          <p><strong>Experiencia:</strong> ${j.experience}</p>
-          <p><strong>Competencias:</strong> ${j.competencies}</p>
-          <p><strong>Funciones:</strong> ${j.functions}</p>
-        </div>
-      `).join("");
-
-      document.getElementById("slides-grid").innerHTML = SLIDES.map((s) => `
-        <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200 space-y-2 text-xs sm:text-sm text-slate-700">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base font-bold text-[#0B2545]">${s.slide}</h3>
-            <span class="badge-green px-2.5 py-0.5 rounded-full text-xs font-semibold">${s.time}</span>
-          </div>
-          <p><strong>Diseño visual:</strong> ${s.visual}</p>
-          <p><strong>Texto visible:</strong> ${s.text}</p>
-          <p><strong>Guion narrado:</strong> ${s.script}</p>
-          <p><strong>Imagen sugerida:</strong> ${s.image}</p>
-          <p><strong>Animaciones sugeridas:</strong> ${s.animation}</p>
-        </div>
-      `).join("");
-
-      document.getElementById("conclusions-list").innerHTML = CONCLUSIONS.map((c, i) => `
-        <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200">
-          <p class="font-bold text-[#0B2545]">Conclusión ${i + 1}</p>
-          <p class="mt-1 leading-relaxed">${c}</p>
-        </div>
-      `).join("");
-
-      document.getElementById("recommendations-list").innerHTML = RECOMMENDATIONS.map((r, i) => `
-        <div class="p-4 rounded-xl bg-[#F4F7FA] border border-slate-200">
-          <p class="font-bold text-[#2E7D32]">Recomendación ${i + 1}</p>
-          <p class="mt-1 leading-relaxed">${r}</p>
-        </div>
-      `).join("");
+    .hero-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2rem;
+      align-items: center;
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      renderAll();
+    .hero-badge {
+      display: inline-block;
+      background: rgba(27, 153, 139, 0.22);
+      border: 1px solid rgba(27, 153, 139, 0.55);
+      color: #9ef0e6;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
 
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.addEventListener("click", () => navigateTo(btn.getAttribute("data-page")));
-      });
+    .hero h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
 
-      document.getElementById("btn-go-video").addEventListener("click", () => {
-        navigateTo("pagina-3");
-        setTimeout(() => {
-          document.getElementById("video-player-section")?.scrollIntoView({ behavior: "smooth" });
-        }, 120);
-      });
+    .hero-slogan {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #5eead4;
+      margin: 0 0 1rem;
+    }
 
-      document.getElementById("btn-print").addEventListener("click", () => window.print());
+    .hero-desc {
+      margin: 0 0 1.6rem;
+      color: #e2e8f0;
+      font-size: 1rem;
+      max-width: 62ch;
+    }
 
-      document.getElementById("btn-copy-summary").addEventListener("click", () => {
-        const ta = document.createElement("textarea");
-        ta.value = "Telecomunicaciones Transparentes de Guatemala (TTG) — “Conectividad clara para todos”. Secciones: Inicio, Parte Investigativa, Entregable Administrativo, Video Corporativo, Anexos y Guía Visual y Montaje.";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast("Resumen copiado al portapapeles.");
-      });
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
 
-      document.getElementById("btn-copy-contract").addEventListener("click", () => {
-        const ta = document.createElement("textarea");
-        ta.value = document.getElementById("contract-text-box").innerText;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast("Contrato de Técnico Instalador copiado.");
-      });
+    .btn-primary {
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      padding: 0.75rem 1.3rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
 
-      document.getElementById("input-logo-upload").addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const url = URL.createObjectURL(file);
-        document.querySelectorAll(".ttg-logo-img").forEach((img) => {
-          img.src = url;
-          img.style.display = "block";
-        });
-        document.querySelectorAll(".ttg-logo-svg").forEach((svg) => {
-          svg.style.display = "none";
-        });
-        showToast("Logo actualizado en la vista previa.");
-      });
+    .btn-primary:hover {
+      background: var(--green-dark);
+      text-decoration: none;
+    }
 
-      document.getElementById("btn-apply-video-url").addEventListener("click", () => {
-        const val = document.getElementById("input-video-url").value.trim();
-        const nativeWrap = document.getElementById("video-native-wrapper");
-        const nativeVid = document.getElementById("video-native");
-        const iframeWrap = document.getElementById("video-iframe-wrapper");
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.75rem 1.3rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-        if (!val) {
-          showToast("Ingresa un enlace o ruta de video.");
-          return;
-        }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
 
-        const ytId = extractYouTubeId(val);
-        const driveId = extractDriveId(val);
+    .hero-visual {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: center;
+    }
 
-        if (ytId) {
-          nativeWrap.classList.add("hidden");
-          iframeWrap.classList.remove("hidden");
-          iframeWrap.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytId}" title="Video Explicativo TTG" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-          showToast("Video de YouTube cargado.");
-        } else if (driveId) {
-          nativeWrap.classList.add("hidden");
-          iframeWrap.classList.remove("hidden");
-          iframeWrap.innerHTML = `<iframe class="w-full h-full" src="https://drive.google.com/file/d/${driveId}/preview" title="Video Explicativo TTG" allow="autoplay" allowfullscreen></iframe>`;
-          showToast("Video de Google Drive cargado.");
-        } else {
-          iframeWrap.classList.add("hidden");
-          iframeWrap.innerHTML = "";
-          nativeWrap.classList.remove("hidden");
-          nativeVid.src = val;
-          nativeVid.load();
-          showToast("Fuente de video actualizada.");
-        }
-      });
+    .hero-card-logo {
+      background: var(--white);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: center;
+    }
 
-      document.getElementById("input-video-file").addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const nativeWrap = document.getElementById("video-native-wrapper");
-        const nativeVid = document.getElementById("video-native");
-        const iframeWrap = document.getElementById("video-iframe-wrapper");
-        iframeWrap.classList.add("hidden");
-        iframeWrap.innerHTML = "";
-        nativeWrap.classList.remove("hidden");
-        nativeVid.src = URL.createObjectURL(file);
-        nativeVid.load();
-        showToast("Archivo de video cargado.");
-      });
-    });
-  </script>
-</body>
-</html>
+    .hero-card-logo img {
+      max-height: 92px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Encabezados de subpáginas */
+    .page-banner {
+      background: linear-gradient(120deg, var(--navy) 0%, #103766 100%);
+      color: var(--white);
+      padding: 2.25rem 1.25rem;
+      border-bottom: 3px solid var(--blue-tech);
+    }
+
+    .page-banner-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .page-banner h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+    }
+
+    .page-banner p {
+      margin: 0;
+      color: #cbd5e1;
+      max-width: 72ch;
+    }
+
+    /* Títulos y tarjetas */
+    .section-block {
+      margin-bottom: 2.5rem;
+    }
+
+    .block-header {
+      margin-bottom: 1.15rem;
+      border-left: 4px solid var(--green);
+      padding-left: 0.85rem;
+    }
+
+    .block-header h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .block-header p {
+      margin: 0.25rem 0 0;
+      color: var(--gray-600);
+      font-size: 0.94rem;
+    }
+
+    h3 {
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin: 1.25rem 0 0
